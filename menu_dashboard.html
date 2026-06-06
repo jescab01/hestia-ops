@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Meal Agent</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #667085;
+      --line: #d7dde4;
+      --paper: #f7f4ed;
+      --panel: #ffffff;
+      --green: #1f7a4d;
+      --amber: #9a6700;
+      --red: #b42318;
+      --blue: #2864a8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    header {
+      padding: 28px min(5vw, 56px) 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 6px; letter-spacing: 0; }
+    h2 { font-size: 22px; margin-bottom: 14px; }
+    h3 { font-size: 16px; margin-bottom: 6px; }
+    main { padding: 24px min(5vw, 56px) 48px; display: grid; gap: 22px; }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .lead { color: var(--muted); max-width: 860px; }
+    .empty { color: var(--muted); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+    .weekday { display: block; font-weight: 700; text-transform: capitalize; }
+    .date, .sub { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .recipe-link { color: var(--blue); text-decoration: none; }
+    .recipe-link:hover { text-decoration: underline; }
+    .score { display: inline-flex; min-width: 34px; height: 28px; align-items: center; justify-content: center; border-radius: 999px; font-weight: 700; }
+    .high { color: var(--green); background: #e8f5ee; }
+    .medium { color: var(--amber); background: #fff4d6; }
+    .low { color: var(--red); background: #fee4e2; }
+    .muted { color: var(--muted); background: #eef1f4; }
+    .two-col { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 24px; align-items: start; }
+    .metric-row { display: flex; gap: 12px; }
+    .metric { border: 1px solid var(--line); border-radius: 8px; padding: 14px; min-width: 120px; }
+    .metric span { display: block; font-size: 30px; color: var(--blue); font-weight: 800; }
+    .metric small { color: var(--muted); }
+    .compact-list, .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .compact-list li, .rules li { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .compact-list span, .rules span { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .section-heading { display: flex; justify-content: space-between; gap: 16px; align-items: start; flex-wrap: wrap; }
+    .shopping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .shopping-group { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+    .shopping-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .shopping-item label { display: flex; gap: 9px; align-items: flex-start; }
+    .shopping-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); flex: 0 0 auto; }
+    .shopping-item strong { display: block; }
+    .shopping-item small { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; margin-top: 2px; }
+    .amount { display: block; color: var(--blue); font-size: 12px; font-weight: 700; margin-top: 2px; }
+    .muted-text { color: var(--muted); }
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .recipe { border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; justify-content: space-between; gap: 12px; }
+    .recipe p { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+    .pill-row { display: flex; gap: 6px; align-items: start; white-space: nowrap; }
+    .tooltip { position: relative; cursor: help; }
+    .tooltip-text {
+      display: none;
+      position: absolute;
+      z-index: 20;
+      left: 0;
+      top: calc(100% + 8px);
+      width: min(320px, 70vw);
+      white-space: normal;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #1f2933;
+      color: #fff;
+      font-weight: 500;
+      line-height: 1.35;
+      box-shadow: 0 10px 22px rgba(31,41,51,.22);
+    }
+    .tooltip:hover .tooltip-text, .tooltip:focus .tooltip-text { display: block; }
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+      header, main { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Family Meal Agent</h1>
+    <p class="lead">Panel local generado desde Excel/CSV. Pensado para revisar con Codex el plan, las adaptaciones del bebe y los criterios de nutricion y sostenibilidad.</p>
+    <p class="lead">Actualizado: 2026-06-06</p>
+    <p class="lead"><a class="recipe-link" href="matei_checklist.html">Abrir checklist de alimentos de Matei</a></p>
+  </header>
+  <main>
+    
+    <section>
+      <h2>Plan semanal</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Dia</th><th>Tipo</th><th>Receta</th><th>Nutricion</th><th>Sostenibilidad</th><th>Bebe</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="weekday">domingo</span><span class="date">2026-06-07</span></td>
+              <td>comida</td>
+              <td><a class="recipe-link" href="recipe_pages/R027.html"><strong>Pollo al horno con verduras</strong></a><span class="sub">Pollo y verduras asados; dejar sobras si conviene.</span></td>
+              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Proteina magra, verduras y patata; plato completo.</span></span></td>
+              <td><span class="score medium tooltip" tabindex="0">S 6<span class="tooltip-text">Huella media por pollo; aprovecha horno y sobras.</span></span></td>
+              <td>Sin sal; pollo desmenuzado y verduras blandas.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">domingo</span><span class="date">2026-06-07</span></td>
+              <td>cena</td>
+              <td><a class="recipe-link" href="recipe_pages/R008.html"><strong>Crema de calabacín</strong></a><span class="sub">Crema hecha por la tarde.</span></td>
+              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Verdura abundante, suave y ligera; completar con proteina si es plato unico.</span></span></td>
+              <td><span class="score high tooltip" tabindex="0">S 8<span class="tooltip-text">Verdura de temporada, poca energia de cocinado y poca proteina animal.</span></span></td>
+              <td>Sin sal; usar aceite de oliva y lacteo pasteurizado si ya probado.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">lunes</span><span class="date">2026-06-08</span></td>
+              <td>comida</td>
+              <td><a class="recipe-link" href="recipe_pages/R002.html"><strong>Dahl de lentejas rojas</strong></a><span class="sub">Dejar base de dahl y arroz medido; recalienta muy bien.</span></td>
+              <td><span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre rica en hierro, verdura y energia estable con arroz.</span></span></td>
+              <td><span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Muy baja huella por base vegetal y buena conservacion.</span></span></td>
+              <td>Especias suaves, sin picante ni sal; textura cremosa.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">lunes</span><span class="date">2026-06-08</span></td>
+              <td>cena</td>
+              <td><a class="recipe-link" href="recipe_pages/R007.html"><strong>Sandwich vegetal</strong></a><span class="sub">Lavar/cortar verduras y preparar relleno; montar al momento.</span></td>
+              <td><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Ligero y fresco; depende de incluir proteina suficiente.</span></span></td>
+              <td><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Baja huella si prioriza hummus/huevo y verduras locales.</span></span></td>
+              <td>Ofrecer componentes blandos por separado; pan en tiras y sin sal.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">martes</span><span class="date">2026-06-09</span></td>
+              <td>comida</td>
+              <td><a class="recipe-link" href="recipe_pages/R004.html"><strong>Espaguetis carbonara</strong></a><span class="sub">Pesar pasta y preparar acompanamiento vegetal; carbonara mejor al momento.</span></td>
+              <td><span class="score low tooltip" tabindex="0">N 5<span class="tooltip-text">Aporta energia y huevo, pero pocas verduras y grasa/sal si lleva panceta.</span></span></td>
+              <td><span class="score low tooltip" tabindex="0">S 5<span class="tooltip-text">Impacto medio por cerdo y queso; se puede aligerar con verduras.</span></span></td>
+              <td>Para bebe, pasta con huevo bien cuajado y sin panceta ni sal.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">martes</span><span class="date">2026-06-09</span></td>
+              <td>cena</td>
+              <td><a class="recipe-link" href="recipe_pages/R045.html"><strong>Poke bowl con atún</strong></a><span class="sub">Cocer arroz y preparar toppings; montar al momento.</span></td>
+              <td><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Bowl fresco con arroz, verdura y pescado; nutricionalmente interesante, pero el atun y las salsas saladas requieren moderacion.</span></span></td>
+              <td><span class="score low tooltip" tabindex="0">S 5<span class="tooltip-text">El atun suele tener mayor presion pesquera y huella que legumbres o pescado blanco; mejora con pesca responsable y racion moderada.</span></span></td>
+              <td>No ofrecer atun crudo ni salsa de soja. Alternativa: arroz blando con aguacate maduro, pepino pelado muy fino o cocido, zanahoria cocida y proteina cocinada ya tolerada.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">miércoles</span><span class="date">2026-06-10</span></td>
+              <td>comida</td>
+              <td><a class="recipe-link" href="recipe_pages/R037.html"><strong>Risotto de setas</strong></a><span class="sub">Caldo y setas listos; arroz al momento.</span></td>
+              <td><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Energetico y con setas; moderar queso y acompanar de verdura.</span></span></td>
+              <td><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Setas de baja huella; impacto medio por queso.</span></span></td>
+              <td>Sin sal; arroz muy meloso, setas muy picadas y poco queso.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">miércoles</span><span class="date">2026-06-10</span></td>
+              <td>cena</td>
+              <td><a class="recipe-link" href="recipe_pages/R014.html"><strong>Ramen casero</strong></a><span class="sub">Caldo y toppings listos; fideos al momento.</span></td>
+              <td><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Puede ser completo si lleva verduras y proteina; controlar sodio.</span></span></td>
+              <td><span class="score medium tooltip" tabindex="0">S 6<span class="tooltip-text">Impacto medio por pollo/huevo; setas y verduras ayudan.</span></span></td>
+              <td>Caldo sin sal/soja; fideos cortados, huevo bien cocido.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">jueves</span><span class="date">2026-06-11</span></td>
+              <td>comida</td>
+              <td><a class="recipe-link" href="recipe_pages/R006.html"><strong>Puchero</strong></a><span class="sub">Cocer puchero el dia anterior; separar caldo/verduras/garbanzos/carne.</span></td>
+              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Completo y rico en legumbre, aunque puede ser graso segun carnes.</span></span></td>
+              <td><span class="score low tooltip" tabindex="0">S 5<span class="tooltip-text">Huella media por mezcla de carnes; mejora usando mas garbanzo y pollo.</span></span></td>
+              <td>Caldo sin sal, verduras y garbanzos chafados; carne muy tierna desmenuzada.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">jueves</span><span class="date">2026-06-11</span></td>
+              <td>cena</td>
+              <td><a class="recipe-link" href="recipe_pages/R009.html"><strong>Crema de calabaza</strong></a><span class="sub">Crema de calabaza ya triturada; recalentar.</span></td>
+              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Rica en carotenoides y fibra; conviene sumar proteina.</span></span></td>
+              <td><span class="score high tooltip" tabindex="0">S 8<span class="tooltip-text">Ingredientes vegetales de baja huella y buena conservacion.</span></span></td>
+              <td>Sin sal; textura ajustada y aceite de oliva al final.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
+              <td>comida</td>
+              <td><a class="recipe-link" href="recipe_pages/R021.html"><strong>Ensalada templada de lentejas</strong></a><span class="sub">Usar lentejas cocidas; verduras listas.</span></td>
+              <td><span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, verduras y fibra en formato ligero.</span></span></td>
+              <td><span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Proteina vegetal y buen uso de sobras.</span></span></td>
+              <td>Sin vinagre fuerte; lentejas chafadas y verduras blandas.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
+              <td>cena</td>
+              <td><a class="recipe-link" href="recipe_pages/R041.html"><strong>Quesadillas de verduras</strong></a><span class="sub">Saltear verduras antes; montar quesadillas al momento.</span></td>
+              <td><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Rapida y con verduras; mejora mucho si suma alubias.</span></span></td>
+              <td><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Huella media por queso; verduras y legumbre opcional ayudan.</span></span></td>
+              <td>Poco queso, sin sal; cortar en tiras y asegurar textura blanda.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
+              <td>comida</td>
+              <td><a class="recipe-link" href="recipe_pages/R023.html"><strong>Merluza al horno</strong></a><span class="sub">Dejar cama de verduras y patata semicocida.</span></td>
+              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Proteina magra y verduras; plato ligero.</span></span></td>
+              <td><span class="score medium tooltip" tabindex="0">S 6<span class="tooltip-text">Impacto medio; elegir pesca sostenible cuando sea posible.</span></span></td>
+              <td>Sin sal; revisar espinas y ofrecer desmigado.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
+              <td>cena</td>
+              <td><a class="recipe-link" href="recipe_pages/R043.html"><strong>Ensalada campera</strong></a><span class="sub">Cocer patata y huevo antes; mezclar fresco.</span></td>
+              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Completa y fresca; proteina variable segun huevo/atun.</span></span></td>
+              <td><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Verduras y patata de baja huella; atun sube impacto.</span></span></td>
+              <td>Sin sal ni vinagre fuerte; patata y huevo en trozos seguros.</td>
+            </tr>
+            </tbody>
+        </table>
+      </div>
+    </section>
+    
+    
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2>Lista de la compra</h2>
+          <p class="sub">40 ingredientes por comprar. El inventario esta vacio o no coincide con la lista.</p>
+        </div>
+        <a class="recipe-link" href="csv/shopping_list_current.csv">Abrir CSV</a>
+      </div>
+      <div class="shopping-grid">
+            <div class="shopping-group">
+              <h3>carb</h3>
+              <ul class="shopping-list">
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>arroz</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas, Ensalada templada de lentejas, Risotto de setas, Poke bowl con atún</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>fideos</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Puchero, Ramen casero</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>maiz</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Quesadillas de verduras</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>pan</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Sandwich vegetal</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>pasta</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Espaguetis carbonara</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>patata</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Puchero, Crema de calabacín, Crema de calabaza, Ensalada templada de lentejas, Merluza al horno, Pollo al horno con verduras, Ensalada campera</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>tortillas de trigo</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Quesadillas de verduras</small>
+                    </span>
+                  </label>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="shopping-group">
+              <h3>fruit</h3>
+              <ul class="shopping-list">
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>limon</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Poke bowl con atún</small>
+                    </span>
+                  </label>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="shopping-group">
+              <h3>protein</h3>
+              <ul class="shopping-list">
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>alubias opcionales</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Quesadillas de verduras</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>atun</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Poke bowl con atún</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>atun opcional</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Ensalada campera</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>edamame</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Poke bowl con atún</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>garbanzos</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Puchero</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>huevo</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Espaguetis carbonara, Sandwich vegetal, Ramen casero, Ensalada campera</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>hummus</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Sandwich vegetal</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>lenteja roja</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Crema de calabaza</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>lentejas</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Ensalada templada de lentejas</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>lentejas rojas</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>merluza</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Merluza al horno</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>panceta</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Espaguetis carbonara</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>pollo</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Puchero, Ramen casero, Pollo al horno con verduras</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>quesito</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Crema de calabacín</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>queso</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Risotto de setas, Quesadillas de verduras</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>ternera</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Puchero</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>yogur</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Crema de calabacín, Crema de calabaza</small>
+                    </span>
+                  </label>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="shopping-group">
+              <h3>sauce</h3>
+              <ul class="shopping-list">
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>salsa de soja</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Poke bowl con atún</small>
+                    </span>
+                  </label>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="shopping-group">
+              <h3>seed</h3>
+              <ul class="shopping-list">
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>sesamo</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Poke bowl con atún</small>
+                    </span>
+                  </label>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="shopping-group">
+              <h3>vegetable</h3>
+              <ul class="shopping-list">
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>aguacate</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Sandwich vegetal, Poke bowl con atún</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>apio</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Puchero</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>calabacin</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Crema de calabacín, Merluza al horno, Pollo al horno con verduras, Quesadillas de verduras</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>calabaza</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Crema de calabaza</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>cebolla</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas, Crema de calabaza, Merluza al horno, Pollo al horno con verduras, Risotto de setas, Quesadillas de verduras, Ensalada campera</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>espinacas</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas, Ramen casero</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>lechuga</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Sandwich vegetal</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>pepino</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Poke bowl con atún</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>pimiento</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Ensalada templada de lentejas, Quesadillas de verduras, Ensalada campera</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>puerro</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Puchero, Crema de calabacín</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>setas</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Ramen casero, Risotto de setas</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>tomate</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas, Sandwich vegetal, Ensalada templada de lentejas, Merluza al horno, Ensalada campera</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>zanahoria</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Puchero, Crema de calabaza, Ramen casero, Ensalada templada de lentejas, Pollo al horno con verduras, Poke bowl con atún</small>
+                    </span>
+                  </label>
+                </li>
+                </ul>
+            </div>
+            </div>
+    </section>
+    
+    
+    <section class="two-col">
+      <div>
+        <h2>Bebe</h2>
+        <div class="metric-row">
+          <div class="metric"><span>21</span><small>probados</small></div>
+          <div class="metric"><span>11</span><small>pendientes</small></div>
+        </div>
+      </div>
+      <div>
+        <h3>Proximos alimentos posibles</h3>
+        <ul class="compact-list"><li><strong>coliflor</strong><span>verdura | muy cocida en ramilletes blandos</span></li><li><strong>espinacas</strong><span>verdura | bien cocidas y picadas; racion pequena</span></li><li><strong>tomate</strong><span>verdura | pelado, maduro, sin sal</span></li><li><strong>pasta de trigo</strong><span>cereal | muy cocida, piezas manejables</span></li><li><strong>lentejas</strong><span>legumbre | cocidas y chafadas</span></li><li><strong>merluza</strong><span>pescado | sin espinas, desmigada</span></li><li><strong>bacalao fresco</strong><span>pescado | fresco o desalado, sin sal</span></li><li><strong>yogur natural</strong><span>lacteo | natural, sin azucar, pasteurizado</span></li><li><strong>cacahuete</strong><span>fruto seco | crema 100% diluida, nunca entero</span></li><li><strong>almendra</strong><span>fruto seco | molida o crema diluida, nunca entera</span></li><li><strong>sesamo</strong><span>semilla | tahini muy diluido en pequena cantidad</span></li></ul>
+      </div>
+    </section>
+    
+    
+    <section>
+      <h2>Recetas fuertes de la base</h2>
+      <div class="recipe-grid">
+        <article class="recipe">
+          <div>
+            <h3><a class="recipe-link" href="recipe_pages/R001.html">Lentejas con setas de cardo</a></h3>
+            <p>guiso | legumbre | otono-invierno</p>
+          </div>
+          <div class="pill-row">
+            <span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, verdura y fibra; plato saciante y completo.</span></span>
+            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Proteina vegetal local y baja huella; setas y verduras de temporada.</span></span>
+          </div>
+        </article>
+        
+        <article class="recipe">
+          <div>
+            <h3><a class="recipe-link" href="recipe_pages/R002.html">Dahl de lentejas rojas</a></h3>
+            <p>guiso | legumbre | todo el ano</p>
+          </div>
+          <div class="pill-row">
+            <span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre rica en hierro, verdura y energia estable con arroz.</span></span>
+            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Muy baja huella por base vegetal y buena conservacion.</span></span>
+          </div>
+        </article>
+        
+        <article class="recipe">
+          <div>
+            <h3><a class="recipe-link" href="recipe_pages/R019.html">Garbanzos con espinacas</a></h3>
+            <p>guiso | legumbre | invierno</p>
+          </div>
+          <div class="pill-row">
+            <span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, hierro vegetal y verdura; muy completo.</span></span>
+            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Proteina vegetal de muy baja huella.</span></span>
+          </div>
+        </article>
+        
+        <article class="recipe">
+          <div>
+            <h3><a class="recipe-link" href="recipe_pages/R020.html">Alubias blancas con verduras</a></h3>
+            <p>guiso | legumbre | invierno</p>
+          </div>
+          <div class="pill-row">
+            <span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Fibra, proteina vegetal y verduras variadas.</span></span>
+            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Base de legumbre y verduras, economica y de baja huella.</span></span>
+          </div>
+        </article>
+        
+        <article class="recipe">
+          <div>
+            <h3><a class="recipe-link" href="recipe_pages/R021.html">Ensalada templada de lentejas</a></h3>
+            <p>ensalada | legumbre | primavera-verano</p>
+          </div>
+          <div class="pill-row">
+            <span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, verduras y fibra en formato ligero.</span></span>
+            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Proteina vegetal y buen uso de sobras.</span></span>
+          </div>
+        </article>
+        
+        <article class="recipe">
+          <div>
+            <h3><a class="recipe-link" href="recipe_pages/R022.html">Curry suave de garbanzos</a></h3>
+            <p>guiso | legumbre | todo el ano</p>
+          </div>
+          <div class="pill-row">
+            <span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, verduras y carbohidrato completo con arroz.</span></span>
+            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Muy baja huella por base vegetal.</span></span>
+          </div>
+        </article>
+        
+        <article class="recipe">
+          <div>
+            <h3><a class="recipe-link" href="recipe_pages/R044.html">Ensalada de garbanzos</a></h3>
+            <p>ensalada | legumbre | primavera-verano</p>
+          </div>
+          <div class="pill-row">
+            <span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, fibra y verduras frescas; muy equilibrada.</span></span>
+            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Proteina vegetal de baja huella y sin cocinado si usa garbanzo cocido.</span></span>
+          </div>
+        </article>
+        
+        <article class="recipe">
+          <div>
+            <h3><a class="recipe-link" href="recipe_pages/R013.html">Hamburguesas de garbanzo</a></h3>
+            <p>sarten | legumbre | todo el ano</p>
+          </div>
+          <div class="pill-row">
+            <span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Legumbre, fibra y buena energia; completar con verdura fresca.</span></span>
+            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Proteina vegetal con baja huella y aprovechamiento de garbanzos cocidos.</span></span>
+          </div>
+        </article>
+        
+        <article class="recipe">
+          <div>
+            <h3><a class="recipe-link" href="recipe_pages/R033.html">Ratatouille</a></h3>
+            <p>verduras | ninguno | verano</p>
+          </div>
+          <div class="pill-row">
+            <span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Muy rico en verduras; necesita proteina de acompaniamiento.</span></span>
+            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Plato vegetal de temporada y baja huella.</span></span>
+          </div>
+        </article>
+        
+        <article class="recipe">
+          <div>
+            <h3><a class="recipe-link" href="recipe_pages/R038.html">Arroz meloso de verduras</a></h3>
+            <p>arroz | legumbre/opcional | primavera-verano</p>
+          </div>
+          <div class="pill-row">
+            <span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Verduras variadas; sumar legumbre mejora proteina.</span></span>
+            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Base vegetal de baja huella.</span></span>
+          </div>
+        </article>
+        </div>
+    </section>
+    
+    
+    <section>
+      <h2>Reglas familiares</h2>
+      <ul class="rules"><li><strong>legumes_per_week</strong><span>2-3</span></li><li><strong>fish_per_week</strong><span>2</span></li><li><strong>blue_fish_per_week</strong><span>1</span></li><li><strong>red_meat_per_week</strong><span>&lt;=1</span></li><li><strong>eggs_per_week</strong><span>1-3</span></li><li><strong>new_recipes_per_week</strong><span>&lt;=1</span></li><li><strong>new_baby_foods_per_week</strong><span>1-2</span></li><li><strong>dinners_should_be_light</strong><span>yes</span></li><li><strong>prepare_previous_evening</strong><span>yes</span></li><li><strong>prefer_leftovers</strong><span>yes</span></li><li><strong>avoid_ultraprocessed</strong><span>yes</span></li><li><strong>baby_no_added_salt</strong><span>yes</span></li></ul>
+    </section>
+    
+  </main>
+</body>
+</html>

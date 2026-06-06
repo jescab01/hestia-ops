@@ -1,0 +1,1643 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matei alimentos probados</title>
+  <style>
+    :root {
+      --ink:#1f2933; --muted:#667085; --line:#d7dde4; --paper:#f7f4ed;
+      --panel:#fff; --green:#1f7a4d; --blue:#2864a8; --red:#b42318;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--paper); }
+    header { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); padding:16px min(5vw,56px); }
+    main { padding:22px min(5vw,56px) 52px; display:grid; gap:18px; }
+    h1 { margin:0 0 4px; font-size:32px; letter-spacing:0; }
+    h2 { margin:0 0 12px; font-size:21px; }
+    p { margin:0; line-height:1.45; }
+    .topbar { display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .summary { color:var(--muted); }
+    .actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    button, a.button {
+      border:0; border-radius:8px; background:var(--blue); color:#fff; font-weight:800;
+      padding:10px 14px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center;
+    }
+    button.secondary, a.secondary { background:#eef1f4; color:var(--ink); }
+    #status { color:var(--muted); min-height:22px; margin-top:8px; }
+    .group { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; }
+    .rows { display:grid; gap:10px; }
+    .food-row {
+      display:grid; grid-template-columns:minmax(220px, 1fr) minmax(360px, 1.4fr); gap:14px;
+      border:1px solid var(--line); border-radius:8px; padding:12px; background:#fff;
+    }
+    .checkline { display:flex; gap:10px; align-items:flex-start; }
+    input[type="checkbox"] { width:20px; height:20px; accent-color:var(--green); }
+    strong { display:block; font-size:17px; }
+    small { display:block; color:var(--muted); margin-top:2px; }
+    .food-main p { color:var(--muted); margin:8px 0 0 30px; }
+    .food-fields { display:grid; grid-template-columns:repeat(2, minmax(140px,1fr)); gap:10px; }
+    label { font-size:12px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+    select, input[type="date"], textarea {
+      width:100%; margin-top:4px; border:1px solid var(--line); border-radius:8px; padding:8px;
+      font:inherit; color:var(--ink); background:#fff;
+    }
+    textarea { resize:vertical; min-height:42px; }
+    .small-check { display:flex; gap:8px; align-items:center; text-transform:none; letter-spacing:0; font-size:14px; color:var(--ink); }
+    .small-check input { margin-top:0; flex:0 0 auto; }
+    .output { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; }
+    #payload { font-family:Consolas, monospace; font-size:12px; min-height:110px; }
+    @media (max-width:840px) {
+      header, main { padding-left:14px; padding-right:14px; }
+      .food-row { grid-template-columns:1fr; }
+      .food-fields { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div>
+        <h1>Matei</h1>
+        <p class="summary">21 probados de 32 alimentos. Hoy: 2026-06-06</p>
+      </div>
+      <div class="actions">
+        <a class="button secondary" href="menu_dashboard.html">Dashboard</a>
+        <button class="secondary" type="button" id="clear-today">Quitar exposiciones de hoy</button>
+        <button type="button" id="copy">Copiar respuestas</button>
+        <button type="button" id="download">Descargar JSON</button>
+      </div>
+    </div>
+    <p id="status">Marca lo que Matei ya ha probado. Si quieres contar una toma de hoy, marca tambien "Sumar exposicion hoy".</p>
+  </header>
+  <main>
+    
+            <section class="group">
+              <h2>verdura</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF001">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>calabacin</strong>
+              <small>verdura</small>
+            </span>
+          </label>
+          <p>cocido en bastones blandos o triturado</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2">Planificado como foco de exposicion/refuerzo en semana 2026-06-07; marcar como probado solo tras exposicion real.</textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF002">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>calabaza</strong>
+              <small>verdura</small>
+            </span>
+          </label>
+          <p>cocida, chafada o en crema</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF003">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>zanahoria</strong>
+              <small>verdura</small>
+            </span>
+          </label>
+          <p>muy cocida, en bastones blandos o pure</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF004">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>brocoli</strong>
+              <small>verdura</small>
+            </span>
+          </label>
+          <p>ramilletes muy cocidos</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF005">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" >
+            <span>
+              <strong>coliflor</strong>
+              <small>verdura</small>
+            </span>
+          </label>
+          <p>muy cocida en ramilletes blandos</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF006">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" >
+            <span>
+              <strong>espinacas</strong>
+              <small>verdura</small>
+            </span>
+          </label>
+          <p>bien cocidas y picadas; racion pequena</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF007">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" >
+            <span>
+              <strong>tomate</strong>
+              <small>verdura</small>
+            </span>
+          </label>
+          <p>pelado, maduro, sin sal</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>tuberculo</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF008">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>patata</strong>
+              <small>tuberculo</small>
+            </span>
+          </label>
+          <p>cocida o asada blanda</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF009">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>boniato</strong>
+              <small>tuberculo</small>
+            </span>
+          </label>
+          <p>asado o cocido en tiras blandas</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>fruta</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF010">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>platano</strong>
+              <small>fruta</small>
+            </span>
+          </label>
+          <p>maduro en tiras o chafado</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF011">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>manzana</strong>
+              <small>fruta</small>
+            </span>
+          </label>
+          <p>cocida o rallada muy fina</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF012">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>pera</strong>
+              <small>fruta</small>
+            </span>
+          </label>
+          <p>muy madura o cocida</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF013">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>naranja</strong>
+              <small>fruta</small>
+            </span>
+          </label>
+          <p>gajos sin piel ni membranas duras</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>fruta grasa</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF014">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>aguacate</strong>
+              <small>fruta grasa</small>
+            </span>
+          </label>
+          <p>maduro en tiras o chafado</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>cereal</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF015">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>arroz</strong>
+              <small>cereal</small>
+            </span>
+          </label>
+          <p>bien cocido, textura melosa</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF016">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>avena</strong>
+              <small>cereal | alergeno: gluten posible</small>
+            </span>
+          </label>
+          <p>porridge espeso</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF017">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" >
+            <span>
+              <strong>pasta de trigo</strong>
+              <small>cereal | alergeno: gluten</small>
+            </span>
+          </label>
+          <p>muy cocida, piezas manejables</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF018">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>pan</strong>
+              <small>cereal | alergeno: gluten</small>
+            </span>
+          </label>
+          <p>tiras blandas, vigilar sal</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>legumbre</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF019">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" >
+            <span>
+              <strong>lentejas</strong>
+              <small>legumbre</small>
+            </span>
+          </label>
+          <p>cocidas y chafadas</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF020">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>garbanzos</strong>
+              <small>legumbre</small>
+            </span>
+          </label>
+          <p>aplastados, nunca enteros duros</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF021">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>alubias blancas</strong>
+              <small>legumbre</small>
+            </span>
+          </label>
+          <p>cocidas y aplastadas</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>pescado</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF022">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" >
+            <span>
+              <strong>merluza</strong>
+              <small>pescado | alergeno: pescado</small>
+            </span>
+          </label>
+          <p>sin espinas, desmigada</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2">Planificada como foco de pescado blanco en semana 2026-06-07; revisar espinas y marcar solo tras exposicion real.</textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF024">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" >
+            <span>
+              <strong>bacalao fresco</strong>
+              <small>pescado | alergeno: pescado</small>
+            </span>
+          </label>
+          <p>fresco o desalado, sin sal</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>pescado azul</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF023">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>salmon</strong>
+              <small>pescado azul | alergeno: pescado</small>
+            </span>
+          </label>
+          <p>sin espinas, desmigado</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>carne</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF025">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>pollo</strong>
+              <small>carne</small>
+            </span>
+          </label>
+          <p>muy tierno y desmenuzado</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>carne roja</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF026">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>ternera</strong>
+              <small>carne roja</small>
+            </span>
+          </label>
+          <p>muy tierna, picada o deshebrada</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>huevo</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF027">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>huevo</strong>
+              <small>huevo | alergeno: huevo</small>
+            </span>
+          </label>
+          <p>bien cuajado, tortilla o cocido</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>lacteo</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF028">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" >
+            <span>
+              <strong>yogur natural</strong>
+              <small>lacteo | alergeno: leche</small>
+            </span>
+          </label>
+          <p>natural, sin azucar, pasteurizado</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF029">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" checked>
+            <span>
+              <strong>queso fresco pasteurizado</strong>
+              <small>lacteo | alergeno: leche</small>
+            </span>
+          </label>
+          <p>bajo en sal, pasteurizado</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>fruto seco</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF030">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" >
+            <span>
+              <strong>cacahuete</strong>
+              <small>fruto seco | alergeno: cacahuete</small>
+            </span>
+          </label>
+          <p>crema 100% diluida, nunca entero</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    
+      <article class="food-row" data-food-id="BF031">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" >
+            <span>
+              <strong>almendra</strong>
+              <small>fruto seco | alergeno: frutos secos</small>
+            </span>
+          </label>
+          <p>molida o crema diluida, nunca entera</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+            <section class="group">
+              <h2>semilla</h2>
+              <div class="rows">
+      <article class="food-row" data-food-id="BF032">
+        <div class="food-main">
+          <label class="checkline">
+            <input type="checkbox" class="tried" >
+            <span>
+              <strong>sesamo</strong>
+              <small>semilla | alergeno: sesamo</small>
+            </span>
+          </label>
+          <p>tahini muy diluido en pequena cantidad</p>
+        </div>
+        <div class="food-fields">
+          <label>Aceptacion
+            <select class="acceptance">
+              <option value="" selected>Sin dato</option>
+              <option value="accepted" >Aceptado</option>
+              <option value="mixed" >Regular</option>
+              <option value="rejected" >Rechazado</option>
+            </select>
+          </label>
+          <label>Reaccion
+            <select class="reaction">
+              <option value="" selected>Sin dato</option>
+              <option value="none" >Ninguna</option>
+              <option value="mild" >Leve</option>
+              <option value="concerning" >Preocupante</option>
+            </select>
+          </label>
+          <label>Primera fecha
+            <input type="date" class="first-date" value="">
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="exposure-today">
+            Sumar exposicion hoy
+          </label>
+          <label class="small-check">
+            <input type="checkbox" class="pending" >
+            Pendiente reintroducir
+          </label>
+          <label>Notas
+            <textarea class="notes" rows="2"></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+            </section>
+            
+    <section class="output">
+      <h2>Respuestas para Codex</h2>
+      <textarea id="payload" readonly></textarea>
+    </section>
+  </main>
+  <script>
+    const statusEl = document.getElementById('status');
+    const payloadEl = document.getElementById('payload');
+    function collect() {
+      const foods = [...document.querySelectorAll('.food-row')].map(row => ({
+        food_id: row.dataset.foodId,
+        tried: row.querySelector('.tried').checked ? 'yes' : 'no',
+        acceptance: row.querySelector('.acceptance').value,
+        reaction: row.querySelector('.reaction').value,
+        first_exposure_date: row.querySelector('.first-date').value,
+        exposure_today: row.querySelector('.exposure-today').checked,
+        pending_reintroduction: row.querySelector('.pending').checked ? 'yes' : 'no',
+        notes: row.querySelector('.notes').value
+      }));
+      return { baby: 'Matei', generated_at: new Date().toISOString(), foods };
+    }
+    function refreshPayload() {
+      const payload = JSON.stringify(collect(), null, 2);
+      payloadEl.value = payload;
+      return payload;
+    }
+    document.addEventListener('change', refreshPayload);
+    document.addEventListener('input', refreshPayload);
+    document.getElementById('clear-today').addEventListener('click', () => {
+      document.querySelectorAll('.exposure-today').forEach(input => input.checked = false);
+      refreshPayload();
+    });
+    document.getElementById('copy').addEventListener('click', async () => {
+      const payload = refreshPayload();
+      payloadEl.select();
+      try {
+        await navigator.clipboard.writeText(payload);
+        statusEl.textContent = 'Respuestas copiadas. Pegalas en Codex y actualizo la base de Matei.';
+        statusEl.style.color = 'var(--green)';
+      } catch {
+        document.execCommand('copy');
+        statusEl.textContent = 'Respuestas seleccionadas/copiadas. Pegalas en Codex.';
+        statusEl.style.color = 'var(--green)';
+      }
+    });
+    document.getElementById('download').addEventListener('click', () => {
+      const payload = refreshPayload();
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'matei_food_updates.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    refreshPayload();
+  </script>
+</body>
+</html>
