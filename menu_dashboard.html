@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Family Meal Agent</title>
+  <title>Hestia Ops</title>
   <style>
     :root {
       --ink: #1f2933;
@@ -15,6 +15,13 @@
       --amber: #9a6700;
       --red: #b42318;
       --blue: #2864a8;
+      --day-domingo: #fff3d6;
+      --day-lunes: #eaf5ea;
+      --day-martes: #e7f0ff;
+      --day-miercoles: #f4eafa;
+      --day-jueves: #e8f7f4;
+      --day-viernes: #fff0e6;
+      --day-sabado: #f1f2d8;
     }
     * { box-sizing: border-box; }
     body {
@@ -45,10 +52,32 @@
     table { width: 100%; border-collapse: collapse; min-width: 860px; }
     th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     th { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+    tbody tr.day-domingo td { background: var(--day-domingo); }
+    tbody tr.day-lunes td { background: var(--day-lunes); }
+    tbody tr.day-martes td { background: var(--day-martes); }
+    tbody tr.day-miercoles td { background: var(--day-miercoles); }
+    tbody tr.day-jueves td { background: var(--day-jueves); }
+    tbody tr.day-viernes td { background: var(--day-viernes); }
+    tbody tr.day-sabado td { background: var(--day-sabado); }
+    tbody tr.optional-meal td { opacity: .92; }
+    body:not(.show-optional-meals) tr.optional-meal { display: none; }
     .weekday { display: block; font-weight: 700; text-transform: capitalize; }
     .date, .sub { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .meal-type { display: inline-flex; align-items: center; min-height: 28px; font-weight: 700; text-transform: capitalize; }
     .recipe-link { color: var(--blue); text-decoration: none; }
     .recipe-link:hover { text-decoration: underline; }
+    .toggle-button {
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--blue);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      min-height: 40px;
+      padding: 8px 12px;
+    }
+    .toggle-button:hover, .toggle-button[aria-pressed="true"] { background: #e7f0ff; }
     .score { display: inline-flex; min-width: 34px; height: 28px; align-items: center; justify-content: center; border-radius: 999px; font-weight: 700; }
     .high { color: var(--green); background: #e8f5ee; }
     .medium { color: var(--amber); background: #fff4d6; }
@@ -63,8 +92,10 @@
     .compact-list li, .rules li { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
     .compact-list span, .rules span { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
     .section-heading { display: flex; justify-content: space-between; gap: 16px; align-items: start; flex-wrap: wrap; }
-    .shopping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .shopping-group { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+    .shopping-grid { column-width: 280px; column-gap: 16px; }
+    .shopping-group { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: inline-block; width: 100%; margin: 0 0 16px; break-inside: avoid; background: #fff; }
+    .shopping-group h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .count { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; border-radius: 999px; background: #eef1f4; color: var(--muted); font-size: 12px; }
     .shopping-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
     .shopping-item label { display: flex; gap: 9px; align-items: flex-start; }
     .shopping-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); flex: 0 0 auto; }
@@ -94,153 +125,304 @@
       box-shadow: 0 10px 22px rgba(31,41,51,.22);
     }
     .tooltip:hover .tooltip-text, .tooltip:focus .tooltip-text { display: block; }
-    @media (max-width: 720px) {
+    @media (max-width: 820px) {
       .two-col { grid-template-columns: 1fr; }
-      header, main { padding-left: 16px; padding-right: 16px; }
+      header, main { padding-left: 14px; padding-right: 14px; }
+      main { gap: 16px; padding-top: 16px; }
+      section { padding: 14px; }
+      .section-heading { display: grid; grid-template-columns: 1fr; }
+      .toggle-button { width: 100%; justify-content: center; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; }
+      table, thead, tbody, tr, th, td { display: block; width: 100%; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      tbody { display: grid; gap: 10px; }
+      tr { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+      th, td { border-bottom: 1px solid rgba(31,41,51,.12); }
+      td { display: grid; grid-template-columns: minmax(104px, 34%) 1fr; gap: 10px; padding: 10px 12px; }
+      td::before { content: attr(data-label); color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; }
+      td:last-child { border-bottom: 0; }
+      .score { justify-self: start; }
+      .recipe { display: grid; }
+      .pill-row { white-space: normal; }
+      .shopping-grid { column-width: auto; column-count: 1; }
+      .tooltip-text { left: auto; right: 0; width: min(280px, 80vw); }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Family Meal Agent</h1>
-    <p class="lead">Panel local generado desde Excel/CSV. Pensado para revisar con Codex el plan, las adaptaciones del bebe y los criterios de nutricion y sostenibilidad.</p>
-    <p class="lead">Actualizado: 2026-06-06</p>
+    <h1>Hestia Ops</h1>
+    <p class="lead">Panel local generado desde Excel/CSV. Pensado para revisar el plan, las adaptaciones del bebe y los criterios de nutricion y sostenibilidad.</p>
+    <p class="lead">Actualizado: 2026-06-07</p>
     <p class="lead"><a class="recipe-link" href="matei_checklist.html">Abrir checklist de alimentos de Matei</a></p>
   </header>
   <main>
     
     <section>
-      <h2>Plan semanal</h2>
+      <div class="section-heading">
+        <div>
+          <h2>Plan semanal</h2>
+          <p class="sub">14 desayunos y meriendas ocultos por defecto.</p>
+        </div>
+        <button class="toggle-button" type="button" id="toggleOptionalMeals" aria-pressed="false">Mostrar desayunos y meriendas</button>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr><th>Dia</th><th>Tipo</th><th>Receta</th><th>Nutricion</th><th>Sostenibilidad</th><th>Bebe</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><span class="weekday">domingo</span><span class="date">2026-06-07</span></td>
-              <td>comida</td>
-              <td><a class="recipe-link" href="recipe_pages/R027.html"><strong>Pollo al horno con verduras</strong></a><span class="sub">Pollo y verduras asados; dejar sobras si conviene.</span></td>
-              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Proteina magra, verduras y patata; plato completo.</span></span></td>
-              <td><span class="score medium tooltip" tabindex="0">S 6<span class="tooltip-text">Huella media por pollo; aprovecha horno y sobras.</span></span></td>
-              <td>Sin sal; pollo desmenuzado y verduras blandas.</td>
+            <tr class="day-domingo optional-meal">
+              <td data-label="Dia"><span class="weekday">domingo</span><span class="date">2026-06-07</span></td>
+              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
+              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">domingo</span><span class="date">2026-06-07</span></td>
-              <td>cena</td>
-              <td><a class="recipe-link" href="recipe_pages/R008.html"><strong>Crema de calabacín</strong></a><span class="sub">Crema hecha por la tarde.</span></td>
-              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Verdura abundante, suave y ligera; completar con proteina si es plato unico.</span></span></td>
-              <td><span class="score high tooltip" tabindex="0">S 8<span class="tooltip-text">Verdura de temporada, poca energia de cocinado y poca proteina animal.</span></span></td>
-              <td>Sin sal; usar aceite de oliva y lacteo pasteurizado si ya probado.</td>
+            <tr class="day-domingo">
+              <td data-label="Dia"><span class="weekday">domingo</span><span class="date">2026-06-07</span></td>
+              <td data-label="Tipo"><span class="meal-type">comida</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R027.html"><strong>Pollo al horno con verduras</strong></a><span class="sub">Pollo y verduras asados; dejar sobras si conviene.</span></td>
+              <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Proteina magra, verduras y patata; plato completo.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 6<span class="tooltip-text">Huella media por pollo; aprovecha horno y sobras.</span></span></td>
+              <td data-label="Bebe">Sin sal; pollo desmenuzado y verduras blandas.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">lunes</span><span class="date">2026-06-08</span></td>
-              <td>comida</td>
-              <td><a class="recipe-link" href="recipe_pages/R002.html"><strong>Dahl de lentejas rojas</strong></a><span class="sub">Dejar base de dahl y arroz medido; recalienta muy bien.</span></td>
-              <td><span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre rica en hierro, verdura y energia estable con arroz.</span></span></td>
-              <td><span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Muy baja huella por base vegetal y buena conservacion.</span></span></td>
-              <td>Especias suaves, sin picante ni sal; textura cremosa.</td>
+            <tr class="day-domingo optional-meal">
+              <td data-label="Dia"><span class="weekday">domingo</span><span class="date">2026-06-07</span></td>
+              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
+              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">lunes</span><span class="date">2026-06-08</span></td>
-              <td>cena</td>
-              <td><a class="recipe-link" href="recipe_pages/R007.html"><strong>Sandwich vegetal</strong></a><span class="sub">Lavar/cortar verduras y preparar relleno; montar al momento.</span></td>
-              <td><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Ligero y fresco; depende de incluir proteina suficiente.</span></span></td>
-              <td><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Baja huella si prioriza hummus/huevo y verduras locales.</span></span></td>
-              <td>Ofrecer componentes blandos por separado; pan en tiras y sin sal.</td>
+            <tr class="day-domingo">
+              <td data-label="Dia"><span class="weekday">domingo</span><span class="date">2026-06-07</span></td>
+              <td data-label="Tipo"><span class="meal-type">cena</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R008.html"><strong>Crema de calabacín</strong></a><span class="sub">Crema hecha por la tarde.</span></td>
+              <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Verdura abundante, suave y ligera; completar con proteina si es plato unico.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score high tooltip" tabindex="0">S 8<span class="tooltip-text">Verdura de temporada, poca energia de cocinado y poca proteina animal.</span></span></td>
+              <td data-label="Bebe">Sin sal; usar aceite de oliva y lacteo pasteurizado si ya probado.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">martes</span><span class="date">2026-06-09</span></td>
-              <td>comida</td>
-              <td><a class="recipe-link" href="recipe_pages/R004.html"><strong>Espaguetis carbonara</strong></a><span class="sub">Pesar pasta y preparar acompanamiento vegetal; carbonara mejor al momento.</span></td>
-              <td><span class="score low tooltip" tabindex="0">N 5<span class="tooltip-text">Aporta energia y huevo, pero pocas verduras y grasa/sal si lleva panceta.</span></span></td>
-              <td><span class="score low tooltip" tabindex="0">S 5<span class="tooltip-text">Impacto medio por cerdo y queso; se puede aligerar con verduras.</span></span></td>
-              <td>Para bebe, pasta con huevo bien cuajado y sin panceta ni sal.</td>
+            <tr class="day-lunes optional-meal">
+              <td data-label="Dia"><span class="weekday">lunes</span><span class="date">2026-06-08</span></td>
+              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
+              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">martes</span><span class="date">2026-06-09</span></td>
-              <td>cena</td>
-              <td><a class="recipe-link" href="recipe_pages/R045.html"><strong>Poke bowl con atún</strong></a><span class="sub">Cocer arroz y preparar toppings; montar al momento.</span></td>
-              <td><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Bowl fresco con arroz, verdura y pescado; nutricionalmente interesante, pero el atun y las salsas saladas requieren moderacion.</span></span></td>
-              <td><span class="score low tooltip" tabindex="0">S 5<span class="tooltip-text">El atun suele tener mayor presion pesquera y huella que legumbres o pescado blanco; mejora con pesca responsable y racion moderada.</span></span></td>
-              <td>No ofrecer atun crudo ni salsa de soja. Alternativa: arroz blando con aguacate maduro, pepino pelado muy fino o cocido, zanahoria cocida y proteina cocinada ya tolerada.</td>
+            <tr class="day-lunes">
+              <td data-label="Dia"><span class="weekday">lunes</span><span class="date">2026-06-08</span></td>
+              <td data-label="Tipo"><span class="meal-type">comida</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R002.html"><strong>Dahl de lentejas rojas</strong></a><span class="sub">Dejar base de dahl y arroz medido; recalienta muy bien.</span></td>
+              <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, tomate y especias con grasa de coco; muy saciante y completo con arroz. Ajustar sal y toppings para mantenerlo ligero.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Base vegetal de baja huella, economica y apta para batch cooking; el coco sube algo el impacto por transporte.</span></span></td>
+              <td data-label="Bebe">Separar racion sin sal ni picante; textura cremosa. Introducir especias suaves y coco con prudencia si no se han probado.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">miércoles</span><span class="date">2026-06-10</span></td>
-              <td>comida</td>
-              <td><a class="recipe-link" href="recipe_pages/R037.html"><strong>Risotto de setas</strong></a><span class="sub">Caldo y setas listos; arroz al momento.</span></td>
-              <td><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Energetico y con setas; moderar queso y acompanar de verdura.</span></span></td>
-              <td><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Setas de baja huella; impacto medio por queso.</span></span></td>
-              <td>Sin sal; arroz muy meloso, setas muy picadas y poco queso.</td>
+            <tr class="day-lunes optional-meal">
+              <td data-label="Dia"><span class="weekday">lunes</span><span class="date">2026-06-08</span></td>
+              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
+              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">miércoles</span><span class="date">2026-06-10</span></td>
-              <td>cena</td>
-              <td><a class="recipe-link" href="recipe_pages/R014.html"><strong>Ramen casero</strong></a><span class="sub">Caldo y toppings listos; fideos al momento.</span></td>
-              <td><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Puede ser completo si lleva verduras y proteina; controlar sodio.</span></span></td>
-              <td><span class="score medium tooltip" tabindex="0">S 6<span class="tooltip-text">Impacto medio por pollo/huevo; setas y verduras ayudan.</span></span></td>
-              <td>Caldo sin sal/soja; fideos cortados, huevo bien cocido.</td>
+            <tr class="day-lunes">
+              <td data-label="Dia"><span class="weekday">lunes</span><span class="date">2026-06-08</span></td>
+              <td data-label="Tipo"><span class="meal-type">cena</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R007.html"><strong>Sandwich vegetal</strong></a><span class="sub">Lavar/cortar verduras y preparar relleno; montar al momento.</span></td>
+              <td data-label="Nutricion"><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Ligero y fresco; depende de incluir proteina suficiente.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Baja huella si prioriza hummus/huevo y verduras locales.</span></span></td>
+              <td data-label="Bebe">Ofrecer componentes blandos por separado; pan en tiras y sin sal.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">jueves</span><span class="date">2026-06-11</span></td>
-              <td>comida</td>
-              <td><a class="recipe-link" href="recipe_pages/R006.html"><strong>Puchero</strong></a><span class="sub">Cocer puchero el dia anterior; separar caldo/verduras/garbanzos/carne.</span></td>
-              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Completo y rico en legumbre, aunque puede ser graso segun carnes.</span></span></td>
-              <td><span class="score low tooltip" tabindex="0">S 5<span class="tooltip-text">Huella media por mezcla de carnes; mejora usando mas garbanzo y pollo.</span></span></td>
-              <td>Caldo sin sal, verduras y garbanzos chafados; carne muy tierna desmenuzada.</td>
+            <tr class="day-martes optional-meal">
+              <td data-label="Dia"><span class="weekday">martes</span><span class="date">2026-06-09</span></td>
+              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
+              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">jueves</span><span class="date">2026-06-11</span></td>
-              <td>cena</td>
-              <td><a class="recipe-link" href="recipe_pages/R009.html"><strong>Crema de calabaza</strong></a><span class="sub">Crema de calabaza ya triturada; recalentar.</span></td>
-              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Rica en carotenoides y fibra; conviene sumar proteina.</span></span></td>
-              <td><span class="score high tooltip" tabindex="0">S 8<span class="tooltip-text">Ingredientes vegetales de baja huella y buena conservacion.</span></span></td>
-              <td>Sin sal; textura ajustada y aceite de oliva al final.</td>
+            <tr class="day-martes">
+              <td data-label="Dia"><span class="weekday">martes</span><span class="date">2026-06-09</span></td>
+              <td data-label="Tipo"><span class="meal-type">comida</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R004.html"><strong>Espaguetis carbonara</strong></a><span class="sub">Pesar pasta y preparar acompanamiento vegetal; carbonara mejor al momento.</span></td>
+              <td data-label="Nutricion"><span class="score low tooltip" tabindex="0">N 5<span class="tooltip-text">Aporta energia y huevo, pero pocas verduras y grasa/sal si lleva panceta.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score low tooltip" tabindex="0">S 5<span class="tooltip-text">Impacto medio por cerdo y queso; se puede aligerar con verduras.</span></span></td>
+              <td data-label="Bebe">Para bebe, pasta con huevo bien cuajado y sin panceta ni sal.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
-              <td>comida</td>
-              <td><a class="recipe-link" href="recipe_pages/R021.html"><strong>Ensalada templada de lentejas</strong></a><span class="sub">Usar lentejas cocidas; verduras listas.</span></td>
-              <td><span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, verduras y fibra en formato ligero.</span></span></td>
-              <td><span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Proteina vegetal y buen uso de sobras.</span></span></td>
-              <td>Sin vinagre fuerte; lentejas chafadas y verduras blandas.</td>
+            <tr class="day-martes optional-meal">
+              <td data-label="Dia"><span class="weekday">martes</span><span class="date">2026-06-09</span></td>
+              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
+              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
-              <td>cena</td>
-              <td><a class="recipe-link" href="recipe_pages/R041.html"><strong>Quesadillas de verduras</strong></a><span class="sub">Saltear verduras antes; montar quesadillas al momento.</span></td>
-              <td><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Rapida y con verduras; mejora mucho si suma alubias.</span></span></td>
-              <td><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Huella media por queso; verduras y legumbre opcional ayudan.</span></span></td>
-              <td>Poco queso, sin sal; cortar en tiras y asegurar textura blanda.</td>
+            <tr class="day-martes">
+              <td data-label="Dia"><span class="weekday">martes</span><span class="date">2026-06-09</span></td>
+              <td data-label="Tipo"><span class="meal-type">cena</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R045.html"><strong>Poke bowl con atún</strong></a><span class="sub">Cocer arroz y preparar toppings; montar al momento.</span></td>
+              <td data-label="Nutricion"><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Bowl fresco con arroz, verdura y pescado; nutricionalmente interesante, pero el atun y las salsas saladas requieren moderacion.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score low tooltip" tabindex="0">S 5<span class="tooltip-text">El atun suele tener mayor presion pesquera y huella que legumbres o pescado blanco; mejora con pesca responsable y racion moderada.</span></span></td>
+              <td data-label="Bebe">No ofrecer atun crudo ni salsa de soja. Alternativa: arroz blando con aguacate maduro, pepino pelado muy fino o cocido, zanahoria cocida y proteina cocinada ya tolerada.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
-              <td>comida</td>
-              <td><a class="recipe-link" href="recipe_pages/R023.html"><strong>Merluza al horno</strong></a><span class="sub">Dejar cama de verduras y patata semicocida.</span></td>
-              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Proteina magra y verduras; plato ligero.</span></span></td>
-              <td><span class="score medium tooltip" tabindex="0">S 6<span class="tooltip-text">Impacto medio; elegir pesca sostenible cuando sea posible.</span></span></td>
-              <td>Sin sal; revisar espinas y ofrecer desmigado.</td>
+            <tr class="day-miercoles optional-meal">
+              <td data-label="Dia"><span class="weekday">miércoles</span><span class="date">2026-06-10</span></td>
+              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
+              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
             </tr>
             
-            <tr>
-              <td><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
-              <td>cena</td>
-              <td><a class="recipe-link" href="recipe_pages/R043.html"><strong>Ensalada campera</strong></a><span class="sub">Cocer patata y huevo antes; mezclar fresco.</span></td>
-              <td><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Completa y fresca; proteina variable segun huevo/atun.</span></span></td>
-              <td><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Verduras y patata de baja huella; atun sube impacto.</span></span></td>
-              <td>Sin sal ni vinagre fuerte; patata y huevo en trozos seguros.</td>
+            <tr class="day-miercoles">
+              <td data-label="Dia"><span class="weekday">miércoles</span><span class="date">2026-06-10</span></td>
+              <td data-label="Tipo"><span class="meal-type">comida</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R037.html"><strong>Risotto de setas</strong></a><span class="sub">Caldo y setas listos; arroz al momento.</span></td>
+              <td data-label="Nutricion"><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Energetico y con setas; moderar queso y acompanar de verdura.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Setas de baja huella; impacto medio por queso.</span></span></td>
+              <td data-label="Bebe">Sin sal; arroz muy meloso, setas muy picadas y poco queso.</td>
+            </tr>
+            
+            <tr class="day-miercoles optional-meal">
+              <td data-label="Dia"><span class="weekday">miércoles</span><span class="date">2026-06-10</span></td>
+              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
+              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro.</td>
+            </tr>
+            
+            <tr class="day-miercoles">
+              <td data-label="Dia"><span class="weekday">miércoles</span><span class="date">2026-06-10</span></td>
+              <td data-label="Tipo"><span class="meal-type">cena</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R014.html"><strong>Ramen casero</strong></a><span class="sub">Caldo y toppings listos; fideos al momento.</span></td>
+              <td data-label="Nutricion"><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Puede ser completo si lleva verduras y proteina; controlar sodio.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 6<span class="tooltip-text">Impacto medio por pollo/huevo; setas y verduras ayudan.</span></span></td>
+              <td data-label="Bebe">Caldo sin sal/soja; fideos cortados, huevo bien cocido.</td>
+            </tr>
+            
+            <tr class="day-jueves optional-meal">
+              <td data-label="Dia"><span class="weekday">jueves</span><span class="date">2026-06-11</span></td>
+              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
+              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
+            </tr>
+            
+            <tr class="day-jueves">
+              <td data-label="Dia"><span class="weekday">jueves</span><span class="date">2026-06-11</span></td>
+              <td data-label="Tipo"><span class="meal-type">comida</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R006.html"><strong>Puchero</strong></a><span class="sub">Cocer puchero el dia anterior; separar caldo/verduras/garbanzos/carne.</span></td>
+              <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Completo y rico en legumbre, aunque puede ser graso segun carnes.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score low tooltip" tabindex="0">S 5<span class="tooltip-text">Huella media por mezcla de carnes; mejora usando mas garbanzo y pollo.</span></span></td>
+              <td data-label="Bebe">Caldo sin sal, verduras y garbanzos chafados; carne muy tierna desmenuzada.</td>
+            </tr>
+            
+            <tr class="day-jueves optional-meal">
+              <td data-label="Dia"><span class="weekday">jueves</span><span class="date">2026-06-11</span></td>
+              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
+              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro.</td>
+            </tr>
+            
+            <tr class="day-jueves">
+              <td data-label="Dia"><span class="weekday">jueves</span><span class="date">2026-06-11</span></td>
+              <td data-label="Tipo"><span class="meal-type">cena</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R009.html"><strong>Crema de calabaza</strong></a><span class="sub">Crema de calabaza ya triturada; recalentar.</span></td>
+              <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Rica en carotenoides y fibra; conviene sumar proteina.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score high tooltip" tabindex="0">S 8<span class="tooltip-text">Ingredientes vegetales de baja huella y buena conservacion.</span></span></td>
+              <td data-label="Bebe">Sin sal; textura ajustada y aceite de oliva al final.</td>
+            </tr>
+            
+            <tr class="day-viernes optional-meal">
+              <td data-label="Dia"><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
+              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
+              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
+            </tr>
+            
+            <tr class="day-viernes">
+              <td data-label="Dia"><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
+              <td data-label="Tipo"><span class="meal-type">comida</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R021.html"><strong>Ensalada templada de lentejas</strong></a><span class="sub">Usar lentejas cocidas; verduras listas.</span></td>
+              <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, verduras y fibra en formato ligero.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Proteina vegetal y buen uso de sobras.</span></span></td>
+              <td data-label="Bebe">Sin vinagre fuerte; lentejas chafadas y verduras blandas.</td>
+            </tr>
+            
+            <tr class="day-viernes optional-meal">
+              <td data-label="Dia"><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
+              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
+              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro.</td>
+            </tr>
+            
+            <tr class="day-viernes">
+              <td data-label="Dia"><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
+              <td data-label="Tipo"><span class="meal-type">cena</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R041.html"><strong>Quesadillas de verduras</strong></a><span class="sub">Saltear verduras antes; montar quesadillas al momento.</span></td>
+              <td data-label="Nutricion"><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Rapida y con verduras; mejora mucho si suma alubias.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Huella media por queso; verduras y legumbre opcional ayudan.</span></span></td>
+              <td data-label="Bebe">Poco queso, sin sal; cortar en tiras y asegurar textura blanda.</td>
+            </tr>
+            
+            <tr class="day-sabado optional-meal">
+              <td data-label="Dia"><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
+              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
+              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
+            </tr>
+            
+            <tr class="day-sabado">
+              <td data-label="Dia"><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
+              <td data-label="Tipo"><span class="meal-type">comida</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R023.html"><strong>Merluza al horno</strong></a><span class="sub">Dejar cama de verduras y patata semicocida.</span></td>
+              <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Proteina magra y verduras; plato ligero.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 6<span class="tooltip-text">Impacto medio; elegir pesca sostenible cuando sea posible.</span></span></td>
+              <td data-label="Bebe">Sin sal; revisar espinas y ofrecer desmigado.</td>
+            </tr>
+            
+            <tr class="day-sabado optional-meal">
+              <td data-label="Dia"><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
+              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
+              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
+              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
+              <td data-label="Bebe">Fruta madura en formato seguro.</td>
+            </tr>
+            
+            <tr class="day-sabado">
+              <td data-label="Dia"><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
+              <td data-label="Tipo"><span class="meal-type">cena</span></td>
+              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R043.html"><strong>Ensalada campera</strong></a><span class="sub">Cocer patata y huevo antes; mezclar fresco.</span></td>
+              <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Completa y fresca; proteina variable segun huevo/atun.</span></span></td>
+              <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Verduras y patata de baja huella; atun sube impacto.</span></span></td>
+              <td data-label="Bebe">Sin sal ni vinagre fuerte; patata y huevo en trozos seguros.</td>
             </tr>
             </tbody>
         </table>
@@ -252,13 +434,13 @@
       <div class="section-heading">
         <div>
           <h2>Lista de la compra</h2>
-          <p class="sub">40 ingredientes por comprar. El inventario esta vacio o no coincide con la lista.</p>
+          <p class="sub">53 ingredientes por comprar. El inventario esta vacio o no coincide con la lista.</p>
         </div>
         <a class="recipe-link" href="csv/shopping_list_current.csv">Abrir CSV</a>
       </div>
       <div class="shopping-grid">
-            <div class="shopping-group">
-              <h3>carb</h3>
+            <div class="shopping-group" style="--shopping-items: 8">
+              <h3>carb <span class="count">8</span></h3>
               <ul class="shopping-list">
                 <li class="shopping-item">
                   <label>
@@ -266,7 +448,18 @@
                     <span>
                       <strong>arroz</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Dahl de lentejas rojas, Ensalada templada de lentejas, Risotto de setas, Poke bowl con atún</small>
+                      <small>Ensalada templada de lentejas, Risotto de setas, Poke bowl con atún</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>arroz basmati</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
                     </span>
                   </label>
                 </li>
@@ -339,8 +532,35 @@
                 </ul>
             </div>
             
-            <div class="shopping-group">
-              <h3>fruit</h3>
+            <div class="shopping-group" style="--shopping-items: 2">
+              <h3>fat <span class="count">2</span></h3>
+              <ul class="shopping-list">
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>aceite de coco o aceite de oliva</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>leche de coco</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
+                    </span>
+                  </label>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="shopping-group" style="--shopping-items: 1">
+              <h3>fruit <span class="count">1</span></h3>
               <ul class="shopping-list">
                 <li class="shopping-item">
                   <label>
@@ -355,8 +575,35 @@
                 </ul>
             </div>
             
-            <div class="shopping-group">
-              <h3>protein</h3>
+            <div class="shopping-group" style="--shopping-items: 2">
+              <h3>pantry <span class="count">2</span></h3>
+              <ul class="shopping-list">
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>caldo de verduras</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>sal</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
+                    </span>
+                  </label>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="shopping-group" style="--shopping-items: 17">
+              <h3>protein <span class="count">17</span></h3>
               <ul class="shopping-list">
                 <li class="shopping-item">
                   <label>
@@ -547,8 +794,8 @@
                 </ul>
             </div>
             
-            <div class="shopping-group">
-              <h3>sauce</h3>
+            <div class="shopping-group" style="--shopping-items: 1">
+              <h3>sauce <span class="count">1</span></h3>
               <ul class="shopping-list">
                 <li class="shopping-item">
                   <label>
@@ -563,8 +810,8 @@
                 </ul>
             </div>
             
-            <div class="shopping-group">
-              <h3>seed</h3>
+            <div class="shopping-group" style="--shopping-items: 1">
+              <h3>seed <span class="count">1</span></h3>
               <ul class="shopping-list">
                 <li class="shopping-item">
                   <label>
@@ -579,8 +826,68 @@
                 </ul>
             </div>
             
-            <div class="shopping-group">
-              <h3>vegetable</h3>
+            <div class="shopping-group" style="--shopping-items: 5">
+              <h3>spice <span class="count">5</span></h3>
+              <ul class="shopping-list">
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>curcuma</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>curry en polvo</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>jengibre en polvo</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>mostaza en grano</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>pimenton dulce</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
+                    </span>
+                  </label>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="shopping-group" style="--shopping-items: 16">
+              <h3>vegetable <span class="count">16</span></h3>
               <ul class="shopping-list">
                 <li class="shopping-item">
                   <label>
@@ -589,6 +896,17 @@
                       <strong>aguacate</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
                       <small>Sandwich vegetal, Poke bowl con atún</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>ajo</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
                     </span>
                   </label>
                 </li>
@@ -632,7 +950,18 @@
                     <span>
                       <strong>cebolla</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Dahl de lentejas rojas, Crema de calabaza, Merluza al horno, Pollo al horno con verduras, Risotto de setas, Quesadillas de verduras, Ensalada campera</small>
+                      <small>Crema de calabaza, Merluza al horno, Pollo al horno con verduras, Risotto de setas, Quesadillas de verduras, Ensalada campera</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>cebolla morada</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
                     </span>
                   </label>
                 </li>
@@ -643,7 +972,7 @@
                     <span>
                       <strong>espinacas</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Dahl de lentejas rojas, Ramen casero</small>
+                      <small>Ramen casero</small>
                     </span>
                   </label>
                 </li>
@@ -709,7 +1038,18 @@
                     <span>
                       <strong>tomate</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Dahl de lentejas rojas, Sandwich vegetal, Ensalada templada de lentejas, Merluza al horno, Ensalada campera</small>
+                      <small>Sandwich vegetal, Ensalada templada de lentejas, Merluza al horno, Ensalada campera</small>
+                    </span>
+                  </label>
+                </li>
+                
+                <li class="shopping-item">
+                  <label>
+                    <input type="checkbox">
+                    <span>
+                      <strong>tomate triturado</strong>
+                      <span class="amount muted-text">cantidad pendiente</span>
+                      <small>Dahl de lentejas rojas</small>
                     </span>
                   </label>
                 </li>
@@ -761,12 +1101,12 @@
         
         <article class="recipe">
           <div>
-            <h3><a class="recipe-link" href="recipe_pages/R002.html">Dahl de lentejas rojas</a></h3>
+            <h3><a class="recipe-link" href="recipe_pages/R002.html">Dal de lentejas rojas y coco</a></h3>
             <p>guiso | legumbre | todo el ano</p>
           </div>
           <div class="pill-row">
-            <span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre rica en hierro, verdura y energia estable con arroz.</span></span>
-            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Muy baja huella por base vegetal y buena conservacion.</span></span>
+            <span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, tomate y especias con grasa de coco; muy saciante y completo con arroz. Ajustar sal y toppings para mantenerlo ligero.</span></span>
+            <span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Base vegetal de baja huella, economica y apta para batch cooking; el coco sube algo el impacto por transporte.</span></span>
           </div>
         </article>
         
@@ -867,5 +1207,21 @@
     </section>
     
   </main>
+  <script>
+    const toggle = document.getElementById("toggleOptionalMeals");
+    const storageKey = "hestia.showOptionalMeals";
+    const setOptionalMeals = (show) => {
+      document.body.classList.toggle("show-optional-meals", show);
+      if (toggle) {
+        toggle.setAttribute("aria-pressed", String(show));
+        toggle.textContent = show ? "Ocultar desayunos y meriendas" : "Mostrar desayunos y meriendas";
+      }
+      localStorage.setItem(storageKey, show ? "yes" : "no");
+    };
+    setOptionalMeals(localStorage.getItem(storageKey) === "yes");
+    toggle?.addEventListener("click", () => {
+      setOptionalMeals(!document.body.classList.contains("show-optional-meals"));
+    });
+  </script>
 </body>
 </html>

@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dahl de lentejas rojas</title>
+  <title>Dal de lentejas rojas y coco</title>
   <style>
     :root { --ink:#1f2933; --muted:#667085; --line:#d7dde4; --paper:#f7f4ed; --panel:#fff; --green:#1f7a4d; --blue:#2864a8; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:"Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--paper); }
-    main { max-width:980px; margin:0 auto; padding:28px 18px 48px; display:grid; gap:18px; }
+    main { width:min(980px, 100%); margin:0 auto; padding:28px 18px 48px; display:grid; gap:18px; }
     section, header { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; }
-    h1 { margin:0 0 8px; font-size:34px; letter-spacing:0; }
+    h1 { margin:0 0 8px; font-size:clamp(26px, 6vw, 34px); letter-spacing:0; line-height:1.1; }
     h2 { margin:0 0 12px; font-size:20px; }
-    p { line-height:1.5; }
+    p { line-height:1.5; overflow-wrap:anywhere; }
     a { color:var(--blue); font-weight:700; }
     .meta { color:var(--muted); }
     .score-row { display:flex; gap:10px; flex-wrap:wrap; }
@@ -20,13 +20,20 @@
     ul { margin:0; padding-left:20px; }
     li { margin-bottom:8px; }
     li span { display:block; color:var(--muted); font-size:13px; margin-top:2px; }
+    @media (max-width:640px) {
+      main { padding:16px 14px 36px; gap:14px; }
+      section, header { padding:14px; }
+      .score-row { display:grid; grid-template-columns:1fr; }
+      .score { justify-content:center; }
+      ul { padding-left:18px; }
+    }
   </style>
 </head>
 <body>
   <main>
     <header>
       <p><a href="../menu_dashboard.html">Volver al plan</a></p>
-      <h1>Dahl de lentejas rojas</h1>
+      <h1>Dal de lentejas rojas y coco</h1>
       <p class="meta">guiso | India suave | legumbre | todo el ano</p>
       <div class="score-row">
         <span class="score">Nutricion 9/10</span>
@@ -35,22 +42,22 @@
     </header>
     <section>
       <h2>Preparacion</h2>
-      <p>Dahl cremoso de lentejas rojas con arroz; cocinar suave, sin picante fuerte.</p>
-      <p>Sofreir cebolla/tomate con especias suaves. Anadir lenteja roja y liquido. Cocer hasta textura cremosa. Servir con arroz.</p>
-      <p><a href="https://www.thermorecetas.com/dhal-de-lentejas-curry-de-lentejas/" target="_blank" rel="noreferrer">Thermorecetas - dhal de lentejas</a> <a href="https://www.youtube.com/results?search_query=Dahl+de+lentejas+rojas+receta" target="_blank" rel="noreferrer">Buscar video</a></p>
+      <p>Dal cremoso de lentejas rojas, tomate y leche de coco. Se cocina en una cazuela y queda listo en unos 40 minutos; acompanar con arroz basmati.</p>
+      <p>Sofreir cebolla con parte de la sal hasta que este tierna. Anadir ajo y especias durante 30-60 segundos. Incorporar lentejas rojas, caldo, leche de coco, tomate y el resto de sal. Cocer a fuego medio-bajo removiendo a ratos hasta que la lenteja se deshaga y la textura quede cremosa; ajustar con mas caldo si espesa demasiado. Servir con arroz y toppings solo para adultos si apetece.</p>
+      <p><a href="https://paulasapron.com/dal-de-lentejas-rojas-y-coco/" target="_blank" rel="noreferrer">Paula&#x27;s Apron - Dal de Lentejas Rojas y Coco</a> <a href="https://www.youtube.com/results?search_query=Dal+de+lentejas+rojas+y+coco+receta" target="_blank" rel="noreferrer">Buscar video</a></p>
     </section>
     <section>
       <h2>Ingredientes</h2>
-      <ul><li>lentejas rojas<span>protein</span></li><li>arroz<span>carb</span></li><li>tomate<span>vegetable</span></li><li>cebolla<span>vegetable</span></li><li>espinacas<span>vegetable</span></li></ul>
+      <ul><li>aceite de coco o aceite de oliva (2 cda)<span>fat</span></li><li>cebolla morada (1 unidad)<span>vegetable</span></li><li>ajo (2 dientes)<span>vegetable</span></li><li>curry en polvo (1 cda)<span>spice</span></li><li>jengibre en polvo (1/2 cdta)<span>spice</span></li><li>curcuma (1 cdta)<span>spice</span></li><li>pimenton dulce (1 cdta)<span>spice</span></li><li>mostaza en grano (1 cdta)<span>spice | alergeno: mostaza</span></li><li>lentejas rojas (300 g)<span>protein</span></li><li>leche de coco (400 ml)<span>fat</span></li><li>tomate triturado (300 g)<span>vegetable</span></li><li>caldo de verduras (700 ml)<span>pantry</span></li><li>arroz basmati (250 g)<span>carb</span></li><li>sal (1 cdta)<span>pantry</span></li></ul>
     </section>
     <section>
       <h2>Bebe</h2>
-      <p>Separar antes de salar; textura cremosa. Evitar picante y usar especias suaves. Si lenteja roja no esta probada, poca cantidad y sin otro alimento nuevo.</p>
+      <p>Para Matei, separar antes de salar y evitar toppings picantes. Ofrecer textura cremosa con arroz muy blando; si el coco, mostaza o mezcla de especias son nuevos, introducir poco a poco y sin otros alimentos nuevos ese dia.</p>
     </section>
     <section>
       <h2>Por que puntua asi</h2>
-      <p><strong>Nutricion:</strong> Legumbre rica en hierro, verdura y energia estable con arroz.</p>
-      <p><strong>Sostenibilidad:</strong> Muy baja huella por base vegetal y buena conservacion.</p>
+      <p><strong>Nutricion:</strong> Legumbre, tomate y especias con grasa de coco; muy saciante y completo con arroz. Ajustar sal y toppings para mantenerlo ligero.</p>
+      <p><strong>Sostenibilidad:</strong> Base vegetal de baja huella, economica y apta para batch cooking; el coco sube algo el impacto por transporte.</p>
     </section>
   </main>
 </body>
