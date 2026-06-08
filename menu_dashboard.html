@@ -22,13 +22,22 @@
       --day-jueves: #e8f7f4;
       --day-viernes: #fff0e6;
       --day-sabado: #f1f2d8;
+      --day-domingo-ink: #9a6700;
+      --day-lunes-ink: #1f7a4d;
+      --day-martes-ink: #2864a8;
+      --day-miercoles-ink: #7c3a92;
+      --day-jueves-ink: #08746b;
+      --day-viernes-ink: #b45309;
+      --day-sabado-ink: #69711a;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Segoe UI", Arial, sans-serif;
       color: var(--ink);
       background: var(--paper);
+      padding-bottom: 84px;
     }
     header {
       padding: 28px min(5vw, 56px) 18px;
@@ -47,8 +56,109 @@
       padding: 18px;
     }
     .lead { color: var(--muted); max-width: 860px; }
+    .top-nav {
+      position: fixed;
+      z-index: 40;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: min(980px, calc(100% - 28px));
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 12px 30px rgba(31,41,51,.18);
+      backdrop-filter: blur(8px);
+    }
+    .nav-button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 10px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .nav-button:hover { border-color: var(--blue); color: var(--blue); }
+    .back-top {
+      position: fixed;
+      right: 16px;
+      bottom: 92px;
+      z-index: 45;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--blue);
+      font-size: 20px;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(31,41,51,.16);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .16s ease, transform .16s ease;
+    }
+    .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
     .empty { color: var(--muted); }
     .table-wrap { overflow-x: auto; }
+    .overview-grid { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 16px; align-items: start; }
+    .calendar-panel { scroll-margin-top: 12px; }
+    .month-nav { display: grid; grid-template-columns: 34px 1fr 34px; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .month-title { text-align: center; font-size: 14px; font-weight: 900; text-transform: capitalize; }
+    .month-arrow {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      height: 34px;
+      line-height: 1;
+    }
+    .month-arrow:disabled { color: #b4bbc5; cursor: default; background: #f8fafc; }
+    .month-panel { display: none; }
+    .month-panel.active { display: block; }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(30px, 42px));
+      gap: 5px;
+      width: max-content;
+      max-width: 100%;
+    }
+    .calendar-weekday { color: var(--muted); font-size: 11px; font-weight: 800; text-align: center; }
+    .calendar-cell { width: 36px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 13px; font-weight: 800; }
+    .calendar-cell a, .calendar-cell span { color: inherit; display: grid; place-items: center; width: 100%; height: 100%; text-decoration: none; }
+    .calendar-cell.no-history, .calendar-cell.outside-month { color: #a9b1bd; background: #fff; }
+    .calendar-cell.day-domingo.has-history { color: var(--day-domingo-ink); border-color: var(--day-domingo); }
+    .calendar-cell.day-lunes.has-history { color: var(--day-lunes-ink); border-color: var(--day-lunes); }
+    .calendar-cell.day-martes.has-history { color: var(--day-martes-ink); border-color: var(--day-martes); }
+    .calendar-cell.day-miercoles.has-history { color: var(--day-miercoles-ink); border-color: var(--day-miercoles); }
+    .calendar-cell.day-jueves.has-history { color: var(--day-jueves-ink); border-color: var(--day-jueves); }
+    .calendar-cell.day-viernes.has-history { color: var(--day-viernes-ink); border-color: var(--day-viernes); }
+    .calendar-cell.day-sabado.has-history { color: var(--day-sabado-ink); border-color: var(--day-sabado); }
+    .calendar-cell.day-domingo.is-selected { color: var(--day-domingo-ink); background: var(--day-domingo); border-color: var(--day-domingo-ink); }
+    .calendar-cell.day-lunes.is-selected { color: var(--day-lunes-ink); background: var(--day-lunes); border-color: var(--day-lunes-ink); }
+    .calendar-cell.day-martes.is-selected { color: var(--day-martes-ink); background: var(--day-martes); border-color: var(--day-martes-ink); }
+    .calendar-cell.day-miercoles.is-selected { color: var(--day-miercoles-ink); background: var(--day-miercoles); border-color: var(--day-miercoles-ink); }
+    .calendar-cell.day-jueves.is-selected { color: var(--day-jueves-ink); background: var(--day-jueves); border-color: var(--day-jueves-ink); }
+    .calendar-cell.day-viernes.is-selected { color: var(--day-viernes-ink); background: var(--day-viernes); border-color: var(--day-viernes-ink); }
+    .calendar-cell.day-sabado.is-selected { color: var(--day-sabado-ink); background: var(--day-sabado); border-color: var(--day-sabado-ink); }
+    .calendar-cell.today { outline: 2px solid var(--amber); outline-offset: 1px; }
+    tr { scroll-margin-top: 16px; }
     table { width: 100%; border-collapse: collapse; min-width: 860px; }
     th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     th { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
@@ -59,25 +169,11 @@
     tbody tr.day-jueves td { background: var(--day-jueves); }
     tbody tr.day-viernes td { background: var(--day-viernes); }
     tbody tr.day-sabado td { background: var(--day-sabado); }
-    tbody tr.optional-meal td { opacity: .92; }
-    body:not(.show-optional-meals) tr.optional-meal { display: none; }
     .weekday { display: block; font-weight: 700; text-transform: capitalize; }
     .date, .sub { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
     .meal-type { display: inline-flex; align-items: center; min-height: 28px; font-weight: 700; text-transform: capitalize; }
     .recipe-link { color: var(--blue); text-decoration: none; }
     .recipe-link:hover { text-decoration: underline; }
-    .toggle-button {
-      border: 1px solid var(--blue);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--blue);
-      cursor: pointer;
-      font: inherit;
-      font-weight: 800;
-      min-height: 40px;
-      padding: 8px 12px;
-    }
-    .toggle-button:hover, .toggle-button[aria-pressed="true"] { background: #e7f0ff; }
     .score { display: inline-flex; min-width: 34px; height: 28px; align-items: center; justify-content: center; border-radius: 999px; font-weight: 700; }
     .high { color: var(--green); background: #e8f5ee; }
     .medium { color: var(--amber); background: #fff4d6; }
@@ -92,6 +188,50 @@
     .compact-list li, .rules li { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
     .compact-list span, .rules span { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
     .section-heading { display: flex; justify-content: space-between; gap: 16px; align-items: start; flex-wrap: wrap; }
+    .routine-panel { scroll-margin-top: 12px; }
+    .routine-nav { display: flex; gap: 6px; }
+    .routine-arrow {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      width: 34px;
+      height: 34px;
+      line-height: 1;
+    }
+    .routine-arrow:disabled { color: #b4bbc5; cursor: default; background: #f8fafc; }
+    .routine-grid { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 10px; }
+    .routine-day { display: none; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; min-width: 0; }
+    .routine-day.visible { display: block; }
+    .routine-day.day-lunes { border-color: var(--day-lunes); }
+    .routine-day.day-martes { border-color: var(--day-martes); }
+    .routine-day.day-miercoles { border-color: var(--day-miercoles); }
+    .routine-day.day-jueves { border-color: var(--day-jueves); }
+    .routine-day.day-viernes { border-color: var(--day-viernes); }
+    .routine-day h3 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 8px; }
+    .routine-day h3 span { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .routine-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 3px; max-height: 290px; overflow: auto; }
+    .routine-block {
+      min-height: var(--block-height);
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 6px;
+      align-items: center;
+      border: 1px solid rgba(31,41,51,.12);
+      border-radius: 6px;
+      padding: 4px 6px;
+      background: var(--block-color);
+      color: var(--block-ink);
+      font-size: 11px;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+    .empty-block { --block-color: #fff; --block-ink: var(--muted); }
+    .routine-time { color: inherit; opacity: .72; font-weight: 900; white-space: nowrap; font-size: 10px; }
     .shopping-grid { column-width: 280px; column-gap: 16px; }
     .shopping-group { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: inline-block; width: 100%; margin: 0 0 16px; break-inside: avoid; background: #fff; }
     .shopping-group h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -107,6 +247,9 @@
     .recipe { border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; justify-content: space-between; gap: 12px; }
     .recipe p { color: var(--muted); font-size: 13px; margin-bottom: 0; }
     .pill-row { display: flex; gap: 6px; align-items: start; white-space: nowrap; }
+    .history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .history-day { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+    .history-day h3 span { display: block; color: var(--muted); font-size: 13px; font-weight: 500; margin-top: 3px; }
     .tooltip { position: relative; cursor: help; }
     .tooltip-text {
       display: none;
@@ -130,8 +273,31 @@
       header, main { padding-left: 14px; padding-right: 14px; }
       main { gap: 16px; padding-top: 16px; }
       section { padding: 14px; }
+      body { padding-bottom: 78px; }
+      .top-nav {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        transform: none;
+        width: auto;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 7px;
+      }
+      .nav-button { justify-content: center; flex: 0 0 auto; min-height: 32px; font-size: 12px; }
+      .back-top { right: 10px; bottom: 72px; width: 34px; height: 34px; font-size: 18px; }
+      .overview-grid { grid-template-columns: 1fr; }
       .section-heading { display: grid; grid-template-columns: 1fr; }
-      .toggle-button { width: 100%; justify-content: center; }
+      .routine-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .routine-day { padding: 7px; }
+      .routine-day h3 { font-size: 13px; }
+      .routine-day h3 span { display: none; }
+      .routine-list { max-height: 250px; }
+      .routine-block { grid-template-columns: 1fr; gap: 2px; padding: 4px; font-size: 10px; }
+      .routine-time { font-size: 9px; }
+      .calendar-grid { grid-template-columns: repeat(7, minmax(28px, 1fr)); width: 100%; gap: 4px; }
+      .calendar-cell { width: 100%; height: 32px; }
       .table-wrap { overflow: visible; }
       table { min-width: 0; }
       table, thead, tbody, tr, th, td { display: block; width: 100%; }
@@ -146,26 +312,696 @@
       .recipe { display: grid; }
       .pill-row { white-space: normal; }
       .shopping-grid { column-width: auto; column-count: 1; }
-      .tooltip-text { left: auto; right: 0; width: min(280px, 80vw); }
+      .score { font-size: 12px; min-width: 30px; height: 24px; }
+      .tooltip-text {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: min(220px, calc(100vw - 32px));
+        padding: 8px 9px;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
-<body>
+<body id="top">
   <header>
     <h1>Hestia Ops</h1>
     <p class="lead">Panel local generado desde Excel/CSV. Pensado para revisar el plan, las adaptaciones del bebe y los criterios de nutricion y sostenibilidad.</p>
-    <p class="lead">Actualizado: 2026-06-07</p>
-    <p class="lead"><a class="recipe-link" href="matei_checklist.html">Abrir checklist de alimentos de Matei</a></p>
+    <p class="lead">Actualizado: 2026-06-08</p>
+    <nav class="top-nav" aria-label="Secciones principales">
+      <a class="nav-button" href="#calendario">Calendario</a>
+      <a class="nav-button" href="#rutinas">Rutinas</a>
+      <a class="nav-button" href="#plan">Plan semanal</a>
+      <a class="nav-button" href="#compra">Compra</a>
+      <a class="nav-button" href="#bebe">Bebe</a>
+      <a class="nav-button" href="recipes.html">Recetas</a>
+      <a class="nav-button" href="matei_checklist.html">Checklist Matei</a>
+    </nav>
   </header>
   <main>
+    <div class="overview-grid">
+      
+    <section class="calendar-panel" id="calendario">
+      <div class="section-heading">
+        <div>
+          <h2>Calendario</h2>
+          <p class="sub">Fondo de color: semana actual. Numero de color: historico disponible. No hay historico registrado todavia.</p>
+        </div>
+      </div>
+      <div class="month-nav" aria-label="Mes del calendario">
+        <button class="month-arrow" type="button" data-calendar-step="1" aria-label="Mes anterior">‹</button>
+        <span class="month-title">junio 2026</span>
+        <button class="month-arrow" type="button" data-calendar-step="-1" aria-label="Mes siguiente">›</button>
+      </div>
+      <div class="month-panels">
+            <div class="month-panel active" id="month-2026-06" data-month-index="0" data-month-label="junio 2026">
+              <div class="calendar-grid"><span class="calendar-weekday">L</span><span class="calendar-weekday">M</span><span class="calendar-weekday">X</span><span class="calendar-weekday">J</span><span class="calendar-weekday">V</span><span class="calendar-weekday">S</span><span class="calendar-weekday">D</span><div class="calendar-cell day-lunes no-history"><span>1</span></div><div class="calendar-cell day-martes no-history"><span>2</span></div><div class="calendar-cell day-miercoles no-history"><span>3</span></div><div class="calendar-cell day-jueves no-history"><span>4</span></div><div class="calendar-cell day-viernes no-history"><span>5</span></div><div class="calendar-cell day-sabado no-history"><span>6</span></div><div class="calendar-cell day-domingo is-selected"><a href="#day-2026-06-07" title="Ir al plan de 2026-06-07">7</a></div><div class="calendar-cell day-lunes is-selected today"><a href="#day-2026-06-08" title="Ir al plan de 2026-06-08">8</a></div><div class="calendar-cell day-martes is-selected"><a href="#day-2026-06-09" title="Ir al plan de 2026-06-09">9</a></div><div class="calendar-cell day-miercoles is-selected"><a href="#day-2026-06-10" title="Ir al plan de 2026-06-10">10</a></div><div class="calendar-cell day-jueves is-selected"><a href="#day-2026-06-11" title="Ir al plan de 2026-06-11">11</a></div><div class="calendar-cell day-viernes is-selected"><a href="#day-2026-06-12" title="Ir al plan de 2026-06-12">12</a></div><div class="calendar-cell day-sabado no-history"><span>13</span></div><div class="calendar-cell day-domingo no-history"><span>14</span></div><div class="calendar-cell day-lunes no-history"><span>15</span></div><div class="calendar-cell day-martes no-history"><span>16</span></div><div class="calendar-cell day-miercoles no-history"><span>17</span></div><div class="calendar-cell day-jueves no-history"><span>18</span></div><div class="calendar-cell day-viernes no-history"><span>19</span></div><div class="calendar-cell day-sabado no-history"><span>20</span></div><div class="calendar-cell day-domingo no-history"><span>21</span></div><div class="calendar-cell day-lunes no-history"><span>22</span></div><div class="calendar-cell day-martes no-history"><span>23</span></div><div class="calendar-cell day-miercoles no-history"><span>24</span></div><div class="calendar-cell day-jueves no-history"><span>25</span></div><div class="calendar-cell day-viernes no-history"><span>26</span></div><div class="calendar-cell day-sabado no-history"><span>27</span></div><div class="calendar-cell day-domingo no-history"><span>28</span></div><div class="calendar-cell day-lunes no-history"><span>29</span></div><div class="calendar-cell day-martes no-history"><span>30</span></div><div class="calendar-cell day-miercoles outside-month no-history"><span>1</span></div><div class="calendar-cell day-jueves outside-month no-history"><span>2</span></div><div class="calendar-cell day-viernes outside-month no-history"><span>3</span></div><div class="calendar-cell day-sabado outside-month no-history"><span>4</span></div><div class="calendar-cell day-domingo outside-month no-history"><span>5</span></div></div>
+            </div>
+            
+            <div class="month-panel" id="month-2026-05" data-month-index="1" data-month-label="mayo 2026">
+              <div class="calendar-grid"><span class="calendar-weekday">L</span><span class="calendar-weekday">M</span><span class="calendar-weekday">X</span><span class="calendar-weekday">J</span><span class="calendar-weekday">V</span><span class="calendar-weekday">S</span><span class="calendar-weekday">D</span><div class="calendar-cell day-lunes outside-month no-history"><span>27</span></div><div class="calendar-cell day-martes outside-month no-history"><span>28</span></div><div class="calendar-cell day-miercoles outside-month no-history"><span>29</span></div><div class="calendar-cell day-jueves outside-month no-history"><span>30</span></div><div class="calendar-cell day-viernes no-history"><span>1</span></div><div class="calendar-cell day-sabado no-history"><span>2</span></div><div class="calendar-cell day-domingo no-history"><span>3</span></div><div class="calendar-cell day-lunes no-history"><span>4</span></div><div class="calendar-cell day-martes no-history"><span>5</span></div><div class="calendar-cell day-miercoles no-history"><span>6</span></div><div class="calendar-cell day-jueves no-history"><span>7</span></div><div class="calendar-cell day-viernes no-history"><span>8</span></div><div class="calendar-cell day-sabado no-history"><span>9</span></div><div class="calendar-cell day-domingo no-history"><span>10</span></div><div class="calendar-cell day-lunes no-history"><span>11</span></div><div class="calendar-cell day-martes no-history"><span>12</span></div><div class="calendar-cell day-miercoles no-history"><span>13</span></div><div class="calendar-cell day-jueves no-history"><span>14</span></div><div class="calendar-cell day-viernes no-history"><span>15</span></div><div class="calendar-cell day-sabado no-history"><span>16</span></div><div class="calendar-cell day-domingo no-history"><span>17</span></div><div class="calendar-cell day-lunes no-history"><span>18</span></div><div class="calendar-cell day-martes no-history"><span>19</span></div><div class="calendar-cell day-miercoles no-history"><span>20</span></div><div class="calendar-cell day-jueves no-history"><span>21</span></div><div class="calendar-cell day-viernes no-history"><span>22</span></div><div class="calendar-cell day-sabado no-history"><span>23</span></div><div class="calendar-cell day-domingo no-history"><span>24</span></div><div class="calendar-cell day-lunes no-history"><span>25</span></div><div class="calendar-cell day-martes no-history"><span>26</span></div><div class="calendar-cell day-miercoles no-history"><span>27</span></div><div class="calendar-cell day-jueves no-history"><span>28</span></div><div class="calendar-cell day-viernes no-history"><span>29</span></div><div class="calendar-cell day-sabado no-history"><span>30</span></div><div class="calendar-cell day-domingo no-history"><span>31</span></div></div>
+            </div>
+            
+            <div class="month-panel" id="month-2026-04" data-month-index="2" data-month-label="abril 2026">
+              <div class="calendar-grid"><span class="calendar-weekday">L</span><span class="calendar-weekday">M</span><span class="calendar-weekday">X</span><span class="calendar-weekday">J</span><span class="calendar-weekday">V</span><span class="calendar-weekday">S</span><span class="calendar-weekday">D</span><div class="calendar-cell day-lunes outside-month no-history"><span>30</span></div><div class="calendar-cell day-martes outside-month no-history"><span>31</span></div><div class="calendar-cell day-miercoles no-history"><span>1</span></div><div class="calendar-cell day-jueves no-history"><span>2</span></div><div class="calendar-cell day-viernes no-history"><span>3</span></div><div class="calendar-cell day-sabado no-history"><span>4</span></div><div class="calendar-cell day-domingo no-history"><span>5</span></div><div class="calendar-cell day-lunes no-history"><span>6</span></div><div class="calendar-cell day-martes no-history"><span>7</span></div><div class="calendar-cell day-miercoles no-history"><span>8</span></div><div class="calendar-cell day-jueves no-history"><span>9</span></div><div class="calendar-cell day-viernes no-history"><span>10</span></div><div class="calendar-cell day-sabado no-history"><span>11</span></div><div class="calendar-cell day-domingo no-history"><span>12</span></div><div class="calendar-cell day-lunes no-history"><span>13</span></div><div class="calendar-cell day-martes no-history"><span>14</span></div><div class="calendar-cell day-miercoles no-history"><span>15</span></div><div class="calendar-cell day-jueves no-history"><span>16</span></div><div class="calendar-cell day-viernes no-history"><span>17</span></div><div class="calendar-cell day-sabado no-history"><span>18</span></div><div class="calendar-cell day-domingo no-history"><span>19</span></div><div class="calendar-cell day-lunes no-history"><span>20</span></div><div class="calendar-cell day-martes no-history"><span>21</span></div><div class="calendar-cell day-miercoles no-history"><span>22</span></div><div class="calendar-cell day-jueves no-history"><span>23</span></div><div class="calendar-cell day-viernes no-history"><span>24</span></div><div class="calendar-cell day-sabado no-history"><span>25</span></div><div class="calendar-cell day-domingo no-history"><span>26</span></div><div class="calendar-cell day-lunes no-history"><span>27</span></div><div class="calendar-cell day-martes no-history"><span>28</span></div><div class="calendar-cell day-miercoles no-history"><span>29</span></div><div class="calendar-cell day-jueves no-history"><span>30</span></div><div class="calendar-cell day-viernes outside-month no-history"><span>1</span></div><div class="calendar-cell day-sabado outside-month no-history"><span>2</span></div><div class="calendar-cell day-domingo outside-month no-history"><span>3</span></div></div>
+            </div>
+            </div>
+    </section>
     
-    <section>
+      
+    <section class="routine-panel" id="rutinas">
+      <div class="section-heading">
+        <div>
+          <h2>Rutinas</h2>
+          <p class="sub">Foto compacta del horario entre semana desde Cuidados.xlsx (May26-).</p>
+        </div>
+        <div class="routine-nav" aria-label="Navegar rutinas">
+          <button class="routine-arrow" type="button" data-routine-step="-1" aria-label="Dias anteriores">‹</button>
+          <button class="routine-arrow" type="button" data-routine-step="1" aria-label="Dias siguientes">›</button>
+        </div>
+      </div>
+      <div class="routine-grid">
+            <article class="routine-day day-lunes" data-routine-day="0">
+              <h3>Lunes <span>16h 00m</span></h3>
+              <ul class="routine-list">
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">06:30-07:00</span>
+              <span>Alina: Mate | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">07:00-07:30</span>
+              <span>Alina: Mate-Dsayno | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">07:30-08:00</span>
+              <span>Alina: Trabajo | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">08:00-08:30</span>
+              <span>Alina: Trabajo | Jescab: Mate-Dsayno</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">08:30-09:00</span>
+              <span>Alina: Trabajo | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">09:00-09:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">09:30-10:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Fruta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">10:00-10:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:65px;">
+              <span class="routine-time">10:30-12:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">12:00-13:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Comida</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">13:00-13:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">13:30-14:00</span>
+              <span>Alina: Trabajo | Jescab: MEET | Guarde: Siesta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">14:00-14:30</span>
+              <span>Alina: Trabajo | Jescab: MEET</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">14:30-15:00</span>
+              <span>Alina: Mate | Jescab: MEET</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">15:00-15:30</span>
+              <span>Alina: Mate | Jescab: Comida</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">15:30-16:00</span>
+              <span>Alina: COMER | Jescab: COMER</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">16:00-17:00</span>
+              <span>Alina: SIESTA | Jescab: SIESTA</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">17:00-18:00</span>
+              <span>Alina: Mate | Jescab: Pre-Cocinar</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:65px;">
+              <span class="routine-time">18:00-19:30</span>
+              <span>Alina: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">19:30-20:00</span>
+              <span>Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">20:00-20:30</span>
+              <span>Jescab: Baño BB</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">20:30-21:00</span>
+              <span>Jescab: Dormir BB</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">21:00-21:30</span>
+              <span>Jescab: Recoger</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">21:30-22:00</span>
+              <span>Jescab: Cocinar</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">22:00-22:30</span>
+              <span>Alina: CENAR | Jescab: CENAR</span>
+            </li>
+            </ul>
+            </article>
+            
+            <article class="routine-day day-martes" data-routine-day="1">
+              <h3>Martes <span>16h 00m</span></h3>
+              <ul class="routine-list">
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">06:30-07:00</span>
+              <span>Alina: Mate | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">07:00-07:30</span>
+              <span>Alina: Mate-Dsayno | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">07:30-08:00</span>
+              <span>Alina: Trabajo | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">08:00-08:30</span>
+              <span>Alina: Trabajo | Jescab: Mate-Dsayno</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">08:30-09:00</span>
+              <span>Alina: Trabajo | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">09:00-09:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">09:30-10:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Fruta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">10:00-10:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:65px;">
+              <span class="routine-time">10:30-12:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">12:00-13:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Comida</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">13:00-14:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">14:00-14:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">14:30-15:00</span>
+              <span>Alina: Mate | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">15:00-15:30</span>
+              <span>Alina: Mate | Jescab: Comida</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">15:30-16:00</span>
+              <span>Alina: COMER | Jescab: COMER</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">16:00-17:00</span>
+              <span>Alina: SIESTA | Jescab: SIESTA</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">17:00-18:00</span>
+              <span>Alina: Pre-Cocinar | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:65px;">
+              <span class="routine-time">18:00-19:30</span>
+              <span>Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">19:30-20:00</span>
+              <span>Alina: Mate | Jescab: Tenis</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">20:00-20:30</span>
+              <span>Alina: Baño BB | Jescab: Tenis</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">20:30-21:00</span>
+              <span>Alina: Dormir BB | Jescab: Tenis</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">21:00-21:30</span>
+              <span>Alina: Recoger | Jescab: Tenis</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">21:30-22:00</span>
+              <span>Alina: Cocinar | Jescab: Tenis</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">22:00-22:30</span>
+              <span>Alina: CENAR | Jescab: CENAR</span>
+            </li>
+            </ul>
+            </article>
+            
+            <article class="routine-day day-miercoles" data-routine-day="2">
+              <h3>Miércoles <span>16h 00m</span></h3>
+              <ul class="routine-list">
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">06:30-07:00</span>
+              <span>Alina: Mate | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">07:00-07:30</span>
+              <span>Alina: Mate-Dsayno | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">07:30-08:00</span>
+              <span>Alina: Trabajo | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">08:00-08:30</span>
+              <span>Alina: Trabajo | Jescab: Mate-Dsayno</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">08:30-09:00</span>
+              <span>Alina: Trabajo | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">09:00-09:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">09:30-10:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Fruta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">10:00-10:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:65px;">
+              <span class="routine-time">10:30-12:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">12:00-13:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Comida</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">13:00-14:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">14:00-14:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">14:30-15:00</span>
+              <span>Alina: Mate | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">15:00-15:30</span>
+              <span>Alina: Mate | Jescab: Comida</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">15:30-16:00</span>
+              <span>Alina: COMER | Jescab: COMER</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">16:00-17:00</span>
+              <span>Alina: SIESTA | Jescab: SIESTA</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">17:00-18:00</span>
+              <span>Alina: Mate | Jescab: Pre-Cocinar</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:65px;">
+              <span class="routine-time">18:00-19:30</span>
+              <span>Alina: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">19:30-20:00</span>
+              <span>Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">20:00-20:30</span>
+              <span>Jescab: Baño BB</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">20:30-21:00</span>
+              <span>Jescab: Dormir BB</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">21:00-21:30</span>
+              <span>Jescab: Recoger</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">21:30-22:00</span>
+              <span>Jescab: Cocinar</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">22:00-22:30</span>
+              <span>Alina: CENAR | Jescab: CENAR</span>
+            </li>
+            </ul>
+            </article>
+            
+            <article class="routine-day day-jueves" data-routine-day="3">
+              <h3>Jueves <span>16h 00m</span></h3>
+              <ul class="routine-list">
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">06:30-07:00</span>
+              <span>Alina: Mate | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">07:00-07:30</span>
+              <span>Alina: Mate-Dsayno | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">07:30-08:00</span>
+              <span>Alina: Trabajo | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">08:00-08:30</span>
+              <span>Alina: Trabajo | Jescab: Mate-Dsayno</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">08:30-09:00</span>
+              <span>Alina: Trabajo | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">09:00-09:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">09:30-10:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Fruta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">10:00-10:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:65px;">
+              <span class="routine-time">10:30-12:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">12:00-13:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Comida</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">13:00-14:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">14:00-14:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">14:30-15:00</span>
+              <span>Alina: Mate | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">15:00-15:30</span>
+              <span>Alina: Mate | Jescab: Comida</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">15:30-16:00</span>
+              <span>Alina: COMER | Jescab: COMER</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">16:00-17:00</span>
+              <span>Alina: SIESTA | Jescab: SIESTA</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">17:00-18:00</span>
+              <span>Alina: Pre-Cocinar | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:65px;">
+              <span class="routine-time">18:00-19:30</span>
+              <span>Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">19:30-20:00</span>
+              <span>Alina: Mate | Jescab: Tenis</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">20:00-20:30</span>
+              <span>Alina: Baño BB | Jescab: Tenis</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">20:30-21:00</span>
+              <span>Alina: Dormir BB | Jescab: Tenis</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">21:00-21:30</span>
+              <span>Alina: Recoger | Jescab: Tenis</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">21:30-22:00</span>
+              <span>Alina: Cocinar | Jescab: Tenis</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">22:00-22:30</span>
+              <span>Alina: CENAR | Jescab: CENAR</span>
+            </li>
+            </ul>
+            </article>
+            
+            <article class="routine-day day-viernes" data-routine-day="4">
+              <h3>Viernes <span>12h 30m</span></h3>
+              <ul class="routine-list">
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">06:30-07:00</span>
+              <span>Alina: Mate | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">07:00-07:30</span>
+              <span>Alina: Mate-Dsayno | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">07:30-08:00</span>
+              <span>Alina: Trabajo | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">08:00-08:30</span>
+              <span>Alina: Trabajo | Jescab: Mate-Dsayno</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">08:30-09:00</span>
+              <span>Alina: Trabajo | Jescab: Mate</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">09:00-09:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">09:30-10:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Fruta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">10:00-10:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:65px;">
+              <span class="routine-time">10:30-12:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">12:00-13:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Comida</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">13:00-14:00</span>
+              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">14:00-14:30</span>
+              <span>Alina: Trabajo | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">14:30-15:00</span>
+              <span>Alina: Mate | Jescab: Trabajo</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">15:00-15:30</span>
+              <span>Alina: Mate | Jescab: Comida</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">15:30-16:00</span>
+              <span>Alina: COMER | Jescab: COMER</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:43px;">
+              <span class="routine-time">16:00-17:00</span>
+              <span>Alina: SIESTA | Jescab: SIESTA</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">20:00-20:30</span>
+              <span>Jescab: Baño BB</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">20:30-21:00</span>
+              <span>Alina: Dormir BB | Jescab: Recoger</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">21:00-21:30</span>
+              <span>Jescab: Cocinar</span>
+            </li>
+            
+            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
+              <span class="routine-time">22:00-22:30</span>
+              <span>Alina: CENAR | Jescab: CENAR</span>
+            </li>
+            </ul>
+            </article>
+            </div>
+    </section>
+    
+    </div>
+    
+    <section id="plan">
       <div class="section-heading">
         <div>
           <h2>Plan semanal</h2>
-          <p class="sub">14 desayunos y meriendas ocultos por defecto.</p>
+          <p class="sub">Comidas y cenas de la semana actual.</p>
         </div>
-        <button class="toggle-button" type="button" id="toggleOptionalMeals" aria-pressed="false">Mostrar desayunos y meriendas</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -173,31 +1009,13 @@
             <tr><th>Dia</th><th>Tipo</th><th>Receta</th><th>Nutricion</th><th>Sostenibilidad</th><th>Bebe</th></tr>
           </thead>
           <tbody>
-            <tr class="day-domingo optional-meal">
-              <td data-label="Dia"><span class="weekday">domingo</span><span class="date">2026-06-07</span></td>
-              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
-              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
-            </tr>
-            
-            <tr class="day-domingo">
+            <tr class="day-domingo" id="day-2026-06-07">
               <td data-label="Dia"><span class="weekday">domingo</span><span class="date">2026-06-07</span></td>
               <td data-label="Tipo"><span class="meal-type">comida</span></td>
               <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R027.html"><strong>Pollo al horno con verduras</strong></a><span class="sub">Pollo y verduras asados; dejar sobras si conviene.</span></td>
               <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Proteina magra, verduras y patata; plato completo.</span></span></td>
               <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 6<span class="tooltip-text">Huella media por pollo; aprovecha horno y sobras.</span></span></td>
               <td data-label="Bebe">Sin sal; pollo desmenuzado y verduras blandas.</td>
-            </tr>
-            
-            <tr class="day-domingo optional-meal">
-              <td data-label="Dia"><span class="weekday">domingo</span><span class="date">2026-06-07</span></td>
-              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
-              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro.</td>
             </tr>
             
             <tr class="day-domingo">
@@ -209,31 +1027,13 @@
               <td data-label="Bebe">Sin sal; usar aceite de oliva y lacteo pasteurizado si ya probado.</td>
             </tr>
             
-            <tr class="day-lunes optional-meal">
-              <td data-label="Dia"><span class="weekday">lunes</span><span class="date">2026-06-08</span></td>
-              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
-              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
-            </tr>
-            
-            <tr class="day-lunes">
+            <tr class="day-lunes" id="day-2026-06-08">
               <td data-label="Dia"><span class="weekday">lunes</span><span class="date">2026-06-08</span></td>
               <td data-label="Tipo"><span class="meal-type">comida</span></td>
               <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R002.html"><strong>Dahl de lentejas rojas</strong></a><span class="sub">Dejar base de dahl y arroz medido; recalienta muy bien.</span></td>
               <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, tomate y especias con grasa de coco; muy saciante y completo con arroz. Ajustar sal y toppings para mantenerlo ligero.</span></span></td>
               <td data-label="Sostenibilidad"><span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Base vegetal de baja huella, economica y apta para batch cooking; el coco sube algo el impacto por transporte.</span></span></td>
               <td data-label="Bebe">Separar racion sin sal ni picante; textura cremosa. Introducir especias suaves y coco con prudencia si no se han probado.</td>
-            </tr>
-            
-            <tr class="day-lunes optional-meal">
-              <td data-label="Dia"><span class="weekday">lunes</span><span class="date">2026-06-08</span></td>
-              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
-              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro.</td>
             </tr>
             
             <tr class="day-lunes">
@@ -245,31 +1045,13 @@
               <td data-label="Bebe">Ofrecer componentes blandos por separado; pan en tiras y sin sal.</td>
             </tr>
             
-            <tr class="day-martes optional-meal">
-              <td data-label="Dia"><span class="weekday">martes</span><span class="date">2026-06-09</span></td>
-              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
-              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
-            </tr>
-            
-            <tr class="day-martes">
+            <tr class="day-martes" id="day-2026-06-09">
               <td data-label="Dia"><span class="weekday">martes</span><span class="date">2026-06-09</span></td>
               <td data-label="Tipo"><span class="meal-type">comida</span></td>
               <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R004.html"><strong>Espaguetis carbonara</strong></a><span class="sub">Pesar pasta y preparar acompanamiento vegetal; carbonara mejor al momento.</span></td>
               <td data-label="Nutricion"><span class="score low tooltip" tabindex="0">N 5<span class="tooltip-text">Aporta energia y huevo, pero pocas verduras y grasa/sal si lleva panceta.</span></span></td>
               <td data-label="Sostenibilidad"><span class="score low tooltip" tabindex="0">S 5<span class="tooltip-text">Impacto medio por cerdo y queso; se puede aligerar con verduras.</span></span></td>
               <td data-label="Bebe">Para bebe, pasta con huevo bien cuajado y sin panceta ni sal.</td>
-            </tr>
-            
-            <tr class="day-martes optional-meal">
-              <td data-label="Dia"><span class="weekday">martes</span><span class="date">2026-06-09</span></td>
-              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
-              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro.</td>
             </tr>
             
             <tr class="day-martes">
@@ -281,31 +1063,13 @@
               <td data-label="Bebe">No ofrecer atun crudo ni salsa de soja. Alternativa: arroz blando con aguacate maduro, pepino pelado muy fino o cocido, zanahoria cocida y proteina cocinada ya tolerada.</td>
             </tr>
             
-            <tr class="day-miercoles optional-meal">
-              <td data-label="Dia"><span class="weekday">miércoles</span><span class="date">2026-06-10</span></td>
-              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
-              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
-            </tr>
-            
-            <tr class="day-miercoles">
+            <tr class="day-miercoles" id="day-2026-06-10">
               <td data-label="Dia"><span class="weekday">miércoles</span><span class="date">2026-06-10</span></td>
               <td data-label="Tipo"><span class="meal-type">comida</span></td>
               <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R037.html"><strong>Risotto de setas</strong></a><span class="sub">Caldo y setas listos; arroz al momento.</span></td>
               <td data-label="Nutricion"><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Energetico y con setas; moderar queso y acompanar de verdura.</span></span></td>
               <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Setas de baja huella; impacto medio por queso.</span></span></td>
               <td data-label="Bebe">Sin sal; arroz muy meloso, setas muy picadas y poco queso.</td>
-            </tr>
-            
-            <tr class="day-miercoles optional-meal">
-              <td data-label="Dia"><span class="weekday">miércoles</span><span class="date">2026-06-10</span></td>
-              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
-              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro.</td>
             </tr>
             
             <tr class="day-miercoles">
@@ -317,31 +1081,13 @@
               <td data-label="Bebe">Caldo sin sal/soja; fideos cortados, huevo bien cocido.</td>
             </tr>
             
-            <tr class="day-jueves optional-meal">
-              <td data-label="Dia"><span class="weekday">jueves</span><span class="date">2026-06-11</span></td>
-              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
-              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
-            </tr>
-            
-            <tr class="day-jueves">
+            <tr class="day-jueves" id="day-2026-06-11">
               <td data-label="Dia"><span class="weekday">jueves</span><span class="date">2026-06-11</span></td>
               <td data-label="Tipo"><span class="meal-type">comida</span></td>
               <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R006.html"><strong>Puchero</strong></a><span class="sub">Cocer puchero el dia anterior; separar caldo/verduras/garbanzos/carne.</span></td>
               <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Completo y rico en legumbre, aunque puede ser graso segun carnes.</span></span></td>
               <td data-label="Sostenibilidad"><span class="score low tooltip" tabindex="0">S 5<span class="tooltip-text">Huella media por mezcla de carnes; mejora usando mas garbanzo y pollo.</span></span></td>
               <td data-label="Bebe">Caldo sin sal, verduras y garbanzos chafados; carne muy tierna desmenuzada.</td>
-            </tr>
-            
-            <tr class="day-jueves optional-meal">
-              <td data-label="Dia"><span class="weekday">jueves</span><span class="date">2026-06-11</span></td>
-              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
-              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro.</td>
             </tr>
             
             <tr class="day-jueves">
@@ -353,76 +1099,13 @@
               <td data-label="Bebe">Sin sal; textura ajustada y aceite de oliva al final.</td>
             </tr>
             
-            <tr class="day-viernes optional-meal">
-              <td data-label="Dia"><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
-              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
-              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
-            </tr>
-            
-            <tr class="day-viernes">
+            <tr class="day-viernes" id="day-2026-06-12">
               <td data-label="Dia"><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
               <td data-label="Tipo"><span class="meal-type">comida</span></td>
-              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R021.html"><strong>Ensalada templada de lentejas</strong></a><span class="sub">Usar lentejas cocidas; verduras listas.</span></td>
-              <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 9<span class="tooltip-text">Legumbre, verduras y fibra en formato ligero.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score high tooltip" tabindex="0">S 9<span class="tooltip-text">Proteina vegetal y buen uso de sobras.</span></span></td>
-              <td data-label="Bebe">Sin vinagre fuerte; lentejas chafadas y verduras blandas.</td>
-            </tr>
-            
-            <tr class="day-viernes optional-meal">
-              <td data-label="Dia"><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
-              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
-              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro.</td>
-            </tr>
-            
-            <tr class="day-viernes">
-              <td data-label="Dia"><span class="weekday">viernes</span><span class="date">2026-06-12</span></td>
-              <td data-label="Tipo"><span class="meal-type">cena</span></td>
               <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R041.html"><strong>Quesadillas de verduras</strong></a><span class="sub">Saltear verduras antes; montar quesadillas al momento.</span></td>
               <td data-label="Nutricion"><span class="score medium tooltip" tabindex="0">N 7<span class="tooltip-text">Rapida y con verduras; mejora mucho si suma alubias.</span></span></td>
               <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Huella media por queso; verduras y legumbre opcional ayudan.</span></span></td>
               <td data-label="Bebe">Poco queso, sin sal; cortar en tiras y asegurar textura blanda.</td>
-            </tr>
-            
-            <tr class="day-sabado optional-meal">
-              <td data-label="Dia"><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
-              <td data-label="Tipo"><span class="meal-type">desayuno</span></td>
-              <td data-label="Receta"><strong>Adultos: tostadas | Bebe: fruta</strong><span class="sub">Adultos: tostadas por defecto. Bebe: fruta preparada al momento.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro, sin azucar ni miel.</td>
-            </tr>
-            
-            <tr class="day-sabado">
-              <td data-label="Dia"><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
-              <td data-label="Tipo"><span class="meal-type">comida</span></td>
-              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R023.html"><strong>Merluza al horno</strong></a><span class="sub">Dejar cama de verduras y patata semicocida.</span></td>
-              <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Proteina magra y verduras; plato ligero.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 6<span class="tooltip-text">Impacto medio; elegir pesca sostenible cuando sea posible.</span></span></td>
-              <td data-label="Bebe">Sin sal; revisar espinas y ofrecer desmigado.</td>
-            </tr>
-            
-            <tr class="day-sabado optional-meal">
-              <td data-label="Dia"><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
-              <td data-label="Tipo"><span class="meal-type">merienda</span></td>
-              <td data-label="Receta"><strong>Fruta</strong><span class="sub">Fruta para adultos y bebe; ajustar variedad segun disponibilidad.</span></td>
-              <td data-label="Nutricion"><span class="score muted tooltip" tabindex="0">N -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score muted tooltip" tabindex="0">S -<span class="tooltip-text">Sin explicacion todavia.</span></span></td>
-              <td data-label="Bebe">Fruta madura en formato seguro.</td>
-            </tr>
-            
-            <tr class="day-sabado">
-              <td data-label="Dia"><span class="weekday">sábado</span><span class="date">2026-06-13</span></td>
-              <td data-label="Tipo"><span class="meal-type">cena</span></td>
-              <td data-label="Receta"><a class="recipe-link" href="recipe_pages/R043.html"><strong>Ensalada campera</strong></a><span class="sub">Cocer patata y huevo antes; mezclar fresco.</span></td>
-              <td data-label="Nutricion"><span class="score high tooltip" tabindex="0">N 8<span class="tooltip-text">Completa y fresca; proteina variable segun huevo/atun.</span></span></td>
-              <td data-label="Sostenibilidad"><span class="score medium tooltip" tabindex="0">S 7<span class="tooltip-text">Verduras y patata de baja huella; atun sube impacto.</span></span></td>
-              <td data-label="Bebe">Sin sal ni vinagre fuerte; patata y huevo en trozos seguros.</td>
             </tr>
             </tbody>
         </table>
@@ -430,11 +1113,12 @@
     </section>
     
     
-    <section>
+    
+    <section id="compra">
       <div class="section-heading">
         <div>
           <h2>Lista de la compra</h2>
-          <p class="sub">53 ingredientes por comprar. El inventario esta vacio o no coincide con la lista.</p>
+          <p class="sub">50 ingredientes por comprar. El inventario esta vacio o no coincide con la lista.</p>
         </div>
         <a class="recipe-link" href="csv/shopping_list_current.csv">Abrir CSV</a>
       </div>
@@ -448,7 +1132,7 @@
                     <span>
                       <strong>arroz</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Ensalada templada de lentejas, Risotto de setas, Poke bowl con atún</small>
+                      <small>Risotto de setas, Poke bowl con atún</small>
                     </span>
                   </label>
                 </li>
@@ -514,7 +1198,7 @@
                     <span>
                       <strong>patata</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Puchero, Crema de calabacín, Crema de calabaza, Ensalada templada de lentejas, Merluza al horno, Pollo al horno con verduras, Ensalada campera</small>
+                      <small>Puchero, Crema de calabacín, Crema de calabaza, Pollo al horno con verduras</small>
                     </span>
                   </label>
                 </li>
@@ -602,8 +1286,8 @@
                 </ul>
             </div>
             
-            <div class="shopping-group" style="--shopping-items: 17">
-              <h3>protein <span class="count">17</span></h3>
+            <div class="shopping-group" style="--shopping-items: 14">
+              <h3>protein <span class="count">14</span></h3>
               <ul class="shopping-list">
                 <li class="shopping-item">
                   <label>
@@ -623,17 +1307,6 @@
                       <strong>atun</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
                       <small>Poke bowl con atún</small>
-                    </span>
-                  </label>
-                </li>
-                
-                <li class="shopping-item">
-                  <label>
-                    <input type="checkbox">
-                    <span>
-                      <strong>atun opcional</strong>
-                      <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Ensalada campera</small>
                     </span>
                   </label>
                 </li>
@@ -666,7 +1339,7 @@
                     <span>
                       <strong>huevo</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Espaguetis carbonara, Sandwich vegetal, Ramen casero, Ensalada campera</small>
+                      <small>Espaguetis carbonara, Sandwich vegetal, Ramen casero</small>
                     </span>
                   </label>
                 </li>
@@ -697,31 +1370,9 @@
                   <label>
                     <input type="checkbox">
                     <span>
-                      <strong>lentejas</strong>
-                      <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Ensalada templada de lentejas</small>
-                    </span>
-                  </label>
-                </li>
-                
-                <li class="shopping-item">
-                  <label>
-                    <input type="checkbox">
-                    <span>
                       <strong>lentejas rojas</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
                       <small>Dahl de lentejas rojas</small>
-                    </span>
-                  </label>
-                </li>
-                
-                <li class="shopping-item">
-                  <label>
-                    <input type="checkbox">
-                    <span>
-                      <strong>merluza</strong>
-                      <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Merluza al horno</small>
                     </span>
                   </label>
                 </li>
@@ -928,7 +1579,7 @@
                     <span>
                       <strong>calabacin</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Crema de calabacín, Merluza al horno, Pollo al horno con verduras, Quesadillas de verduras</small>
+                      <small>Crema de calabacín, Pollo al horno con verduras, Quesadillas de verduras</small>
                     </span>
                   </label>
                 </li>
@@ -950,7 +1601,7 @@
                     <span>
                       <strong>cebolla</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Crema de calabaza, Merluza al horno, Pollo al horno con verduras, Risotto de setas, Quesadillas de verduras, Ensalada campera</small>
+                      <small>Crema de calabaza, Pollo al horno con verduras, Risotto de setas, Quesadillas de verduras</small>
                     </span>
                   </label>
                 </li>
@@ -1005,7 +1656,7 @@
                     <span>
                       <strong>pimiento</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Ensalada templada de lentejas, Quesadillas de verduras, Ensalada campera</small>
+                      <small>Quesadillas de verduras</small>
                     </span>
                   </label>
                 </li>
@@ -1038,7 +1689,7 @@
                     <span>
                       <strong>tomate</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Sandwich vegetal, Ensalada templada de lentejas, Merluza al horno, Ensalada campera</small>
+                      <small>Sandwich vegetal</small>
                     </span>
                   </label>
                 </li>
@@ -1060,7 +1711,7 @@
                     <span>
                       <strong>zanahoria</strong>
                       <span class="amount muted-text">cantidad pendiente</span>
-                      <small>Puchero, Crema de calabaza, Ramen casero, Ensalada templada de lentejas, Pollo al horno con verduras, Poke bowl con atún</small>
+                      <small>Puchero, Crema de calabaza, Ramen casero, Pollo al horno con verduras, Poke bowl con atún</small>
                     </span>
                   </label>
                 </li>
@@ -1070,22 +1721,22 @@
     </section>
     
     
-    <section class="two-col">
+    <section class="two-col" id="bebe">
       <div>
         <h2>Bebe</h2>
         <div class="metric-row">
           <div class="metric"><span>21</span><small>probados</small></div>
-          <div class="metric"><span>11</span><small>pendientes</small></div>
+          <div class="metric"><span>24</span><small>pendientes</small></div>
         </div>
       </div>
       <div>
         <h3>Proximos alimentos posibles</h3>
-        <ul class="compact-list"><li><strong>coliflor</strong><span>verdura | muy cocida en ramilletes blandos</span></li><li><strong>espinacas</strong><span>verdura | bien cocidas y picadas; racion pequena</span></li><li><strong>tomate</strong><span>verdura | pelado, maduro, sin sal</span></li><li><strong>pasta de trigo</strong><span>cereal | muy cocida, piezas manejables</span></li><li><strong>lentejas</strong><span>legumbre | cocidas y chafadas</span></li><li><strong>merluza</strong><span>pescado | sin espinas, desmigada</span></li><li><strong>bacalao fresco</strong><span>pescado | fresco o desalado, sin sal</span></li><li><strong>yogur natural</strong><span>lacteo | natural, sin azucar, pasteurizado</span></li><li><strong>cacahuete</strong><span>fruto seco | crema 100% diluida, nunca entero</span></li><li><strong>almendra</strong><span>fruto seco | molida o crema diluida, nunca entera</span></li><li><strong>sesamo</strong><span>semilla | tahini muy diluido en pequena cantidad</span></li></ul>
+        <ul class="compact-list"><li><strong>coliflor</strong><span>verdura | muy cocida en ramilletes blandos</span></li><li><strong>espinacas</strong><span>verdura | bien cocidas y picadas; racion pequena</span></li><li><strong>tomate</strong><span>verdura | pelado, maduro, sin sal</span></li><li><strong>pasta de trigo</strong><span>cereal | muy cocida, piezas manejables</span></li><li><strong>lentejas</strong><span>legumbre | cocidas y chafadas</span></li><li><strong>merluza</strong><span>pescado | sin espinas, desmigada</span></li><li><strong>bacalao fresco</strong><span>pescado | fresco o desalado, sin sal</span></li><li><strong>yogur natural</strong><span>lacteo | natural, sin azucar, pasteurizado</span></li><li><strong>cacahuete</strong><span>fruto seco | crema 100% diluida, nunca entero</span></li><li><strong>almendra</strong><span>fruto seco | molida o crema diluida, nunca entera</span></li><li><strong>sesamo</strong><span>semilla | tahini muy diluido en pequena cantidad</span></li><li><strong>guisantes</strong><span>legumbre | muy cocidos y chafados, no enteros duros</span></li></ul>
       </div>
     </section>
     
     
-    <section>
+    <section id="recetas-destacadas">
       <h2>Recetas fuertes de la base</h2>
       <div class="recipe-grid">
         <article class="recipe">
@@ -1201,27 +1852,70 @@
     </section>
     
     
-    <section>
+    <section id="reglas">
       <h2>Reglas familiares</h2>
       <ul class="rules"><li><strong>legumes_per_week</strong><span>2-3</span></li><li><strong>fish_per_week</strong><span>2</span></li><li><strong>blue_fish_per_week</strong><span>1</span></li><li><strong>red_meat_per_week</strong><span>&lt;=1</span></li><li><strong>eggs_per_week</strong><span>1-3</span></li><li><strong>new_recipes_per_week</strong><span>&lt;=1</span></li><li><strong>new_baby_foods_per_week</strong><span>1-2</span></li><li><strong>dinners_should_be_light</strong><span>yes</span></li><li><strong>prepare_previous_evening</strong><span>yes</span></li><li><strong>prefer_leftovers</strong><span>yes</span></li><li><strong>avoid_ultraprocessed</strong><span>yes</span></li><li><strong>baby_no_added_salt</strong><span>yes</span></li></ul>
     </section>
     
   </main>
+  <a class="back-top" href="#top" aria-label="Volver arriba">↑</a>
   <script>
-    const toggle = document.getElementById("toggleOptionalMeals");
-    const storageKey = "hestia.showOptionalMeals";
-    const setOptionalMeals = (show) => {
-      document.body.classList.toggle("show-optional-meals", show);
-      if (toggle) {
-        toggle.setAttribute("aria-pressed", String(show));
-        toggle.textContent = show ? "Ocultar desayunos y meriendas" : "Mostrar desayunos y meriendas";
+    const monthPanels = Array.from(document.querySelectorAll(".month-panel"));
+    const monthTitle = document.querySelector(".month-title");
+    const monthArrows = Array.from(document.querySelectorAll(".month-arrow"));
+    let activeMonthIndex = 0;
+
+    function showMonth(index) {
+      activeMonthIndex = Math.max(0, Math.min(monthPanels.length - 1, index));
+      monthPanels.forEach((panel, panelIndex) => {
+        panel.classList.toggle("active", panelIndex === activeMonthIndex);
+      });
+      const activePanel = monthPanels[activeMonthIndex];
+      if (monthTitle && activePanel) {
+        monthTitle.textContent = activePanel.dataset.monthLabel || "";
       }
-      localStorage.setItem(storageKey, show ? "yes" : "no");
-    };
-    setOptionalMeals(localStorage.getItem(storageKey) === "yes");
-    toggle?.addEventListener("click", () => {
-      setOptionalMeals(!document.body.classList.contains("show-optional-meals"));
+      monthArrows.forEach((button) => {
+        const nextIndex = activeMonthIndex + Number(button.dataset.calendarStep || 0);
+        button.disabled = nextIndex < 0 || nextIndex >= monthPanels.length;
+      });
+    }
+
+    monthArrows.forEach((button) => {
+      button.addEventListener("click", () => showMonth(activeMonthIndex + Number(button.dataset.calendarStep || 0)));
     });
+    showMonth(0);
+
+    const routineDays = Array.from(document.querySelectorAll(".routine-day"));
+    const routineArrows = Array.from(document.querySelectorAll(".routine-arrow"));
+    const todayDay = new Date().getDay();
+    const currentWorkday = todayDay === 0 ? 4 : Math.min(4, Math.max(0, todayDay - 1));
+    let routineStart = Math.max(0, Math.min(2, currentWorkday - 1));
+
+    function showRoutineWindow(startIndex) {
+      routineStart = Math.max(0, Math.min(Math.max(0, routineDays.length - 3), startIndex));
+      routineDays.forEach((day) => {
+        const dayIndex = Number(day.dataset.routineDay || 0);
+        day.classList.toggle("visible", dayIndex >= routineStart && dayIndex < routineStart + 3);
+      });
+      routineArrows.forEach((button) => {
+        const nextIndex = routineStart + Number(button.dataset.routineStep || 0);
+        button.disabled = nextIndex < 0 || nextIndex > routineDays.length - 3;
+      });
+    }
+
+    routineArrows.forEach((button) => {
+      button.addEventListener("click", () => showRoutineWindow(routineStart + Number(button.dataset.routineStep || 0)));
+    });
+    showRoutineWindow(routineStart);
+
+    const backTop = document.querySelector(".back-top");
+    function updateBackTop() {
+      if (backTop) {
+        backTop.classList.toggle("visible", window.scrollY > 420);
+      }
+    }
+    window.addEventListener("scroll", updateBackTop, { passive: true });
+    updateBackTop();
   </script>
 </body>
 </html>

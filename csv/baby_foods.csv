@@ -31,3 +31,16 @@ BF029,queso fresco pasteurizado,lacteo,leche,yes,,,1,,,media,ocasional,no,"bajo 
 BF030,cacahuete,fruto seco,cacahuete,no,,,0,,,alta,segun pediatra,no,"crema 100% diluida, nunca entero",
 BF031,almendra,fruto seco,frutos secos,no,,,0,,,media,segun pediatra,no,"molida o crema diluida, nunca entera",
 BF032,sesamo,semilla,sesamo,no,,,0,,,media,segun pediatra,no,tahini muy diluido en pequena cantidad,
+BF033,guisantes,legumbre,,no,,,0,,,alta,1/semana,no,"muy cocidos y chafados, no enteros duros",Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF034,judias verdes,verdura,,no,,,0,,,media,1-2/semana,no,muy cocidas en trozos blandos,Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF035,berenjena,verdura,,no,,,0,,,media,1/semana,no,"asada o cocida, sin piel dura, en tiras blandas",Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF036,pimiento,verdura,,no,,,0,,,media,1/semana,no,"asado y pelado, en tiras blandas",Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF037,champinones,seta,,no,,,0,,,media,ocasional,no,bien cocinados y muy picados; solo setas de cultivo,Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF038,melocoton,fruta,,no,,,0,,,media,1-2/semana,no,maduro pelado en tiras blandas o cocido,Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF039,ciruela,fruta,,no,,,0,,,media,1/semana,no,"madura sin hueso, chafada o cocida",Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF040,mango,fruta,,no,,,0,,,media,1/semana,no,maduro en tiras grandes blandas,Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF041,kiwi,fruta,,no,,,0,,,media,ocasional,no,maduro en trozos pequenos; vigilar acidez,Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF042,quinoa,cereal,,no,,,0,,,media,1/semana,no,"muy cocida y humeda, en cucharadas pequenas",Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF043,cuscus,cereal,gluten,no,,,0,,,media,1/semana,no,muy hidratado y mezclado con verdura o aceite,Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF044,tofu,legumbre,soja,no,,,0,,,media,ocasional,no,"bien cocinado, en bastones blandos o desmigado",Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.
+BF045,sardina,pescado azul,pescado,no,,,0,,,media,ocasional,no,"cocinada, sin espinas, desmigada",Añadido el 2026-06-07 como alimento nuevo sugerido para verificar; introducir de uno en uno y en formato seguro.

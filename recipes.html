@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recetario | Hestia Ops</title>
+  <style>
+    :root { --ink:#1f2933; --muted:#667085; --line:#d7dde4; --paper:#f7f4ed; --panel:#fff; --green:#1f7a4d; --amber:#9a6700; --red:#b42318; --blue:#2864a8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--paper); }
+    header, main { padding-left:min(5vw,56px); padding-right:min(5vw,56px); }
+    header { padding-top:28px; padding-bottom:18px; border-bottom:1px solid var(--line); background:#fff; }
+    main { padding-top:24px; padding-bottom:48px; }
+    h1 { margin:0 0 8px; font-size:clamp(28px,4vw,40px); letter-spacing:0; }
+    h2 { margin:0 0 6px; font-size:18px; }
+    p { margin-top:0; }
+    a { color:var(--blue); font-weight:800; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .lead, .empty { color:var(--muted); }
+    .recipe-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+    .recipe-card { display:flex; justify-content:space-between; gap:12px; border:1px solid var(--line); border-radius:8px; background:var(--panel); padding:14px; }
+    .recipe-card p { color:var(--muted); font-size:13px; margin-bottom:0; }
+    .score-row { display:flex; gap:6px; align-items:start; white-space:nowrap; }
+    .score, .high, .medium, .low, .muted { display:inline-flex; min-width:34px; height:28px; align-items:center; justify-content:center; border-radius:999px; font-weight:800; font-size:13px; }
+    .high { color:var(--green); background:#e8f5ee; }
+    .medium { color:var(--amber); background:#fff4d6; }
+    .low { color:var(--red); background:#fee4e2; }
+    .muted { color:var(--muted); background:#eef1f4; }
+    @media (max-width:640px) {
+      header, main { padding-left:14px; padding-right:14px; }
+      main { padding-top:16px; }
+      .recipe-card { display:grid; }
+      .score-row { white-space:normal; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="menu_dashboard.html">Volver al dashboard</a></p>
+    <h1>Recetario</h1>
+    <p class="lead">45 recetas acumuladas en la base local.</p>
+  </header>
+  <main>
+    <div class="recipe-grid">
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R028.html">Arroz con pollo</a></h2>
+                <p>arroz | Mediterranea | carne blanca | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R038.html">Arroz meloso de verduras</a></h2>
+                <p>arroz | Mediterranea | legumbre/opcional | primavera-verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R037.html">Risotto de setas</a></h2>
+                <p>arroz | Italiana | lacteo | otono-invierno</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 7</span>
+                <span class="score medium">S 7</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R045.html">Poke bowl con atún</a></h2>
+                <p>bowl | Hawaiana/Japonesa suave | pescado azul | verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 7</span>
+                <span class="score low">S 5</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R042.html">Gazpacho y tortilla</a></h2>
+                <p>cena ligera | Mediterranea | huevo | verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score high">S 8</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R039.html">Hummus con crudités</a></h2>
+                <p>cena ligera | Mediterranea | legumbre | primavera-verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R008.html">Crema de calabacín</a></h2>
+                <p>crema | Mediterranea | lacteo | verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score high">S 8</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R009.html">Crema de calabaza</a></h2>
+                <p>crema | Mediterranea | lacteo/legumbre | otono-invierno</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score high">S 8</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R043.html">Ensalada campera</a></h2>
+                <p>ensalada | Mediterranea | huevo/pescado | verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score medium">S 7</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R044.html">Ensalada de garbanzos</a></h2>
+                <p>ensalada | Mediterranea | legumbre | primavera-verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 9</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R021.html">Ensalada templada de lentejas</a></h2>
+                <p>ensalada | Mediterranea | legumbre | primavera-verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 9</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R011.html">Tomates aliñados</a></h2>
+                <p>ensalada | Mediterranea | ninguno | verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 6</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R020.html">Alubias blancas con verduras</a></h2>
+                <p>guiso | Mediterranea | legumbre | invierno</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 9</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R022.html">Curry suave de garbanzos</a></h2>
+                <p>guiso | India suave | legumbre | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 9</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R002.html">Dal de lentejas rojas y coco</a></h2>
+                <p>guiso | India suave | legumbre | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 9</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R015.html">Estofado de ternera</a></h2>
+                <p>guiso | Mediterranea | carne roja | invierno</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 7</span>
+                <span class="score low">S 3</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R019.html">Garbanzos con espinacas</a></h2>
+                <p>guiso | Mediterranea | legumbre | invierno</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 9</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R001.html">Lentejas con setas de cardo</a></h2>
+                <p>guiso | Mediterranea | legumbre | otono-invierno</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 9</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R006.html">Puchero</a></h2>
+                <p>guiso | Mediterranea | mixto | invierno</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score low">S 5</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R032.html">Berenjenas rellenas</a></h2>
+                <p>horno | Mediterranea | mixto | verano-otono</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score medium">S 7</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R034.html">Coliflor gratinada</a></h2>
+                <p>horno | Mediterranea | lacteo | invierno</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 7</span>
+                <span class="score medium">S 7</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R012.html">Enchiladas de pollo</a></h2>
+                <p>horno | Mexicana suave | carne blanca | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 7</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R023.html">Merluza al horno</a></h2>
+                <p>horno | Mediterranea | pescado blanco | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R030.html">Muslos de pollo al limón</a></h2>
+                <p>horno | Mediterranea | carne blanca | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R027.html">Pollo al horno con verduras</a></h2>
+                <p>horno | Mediterranea | carne blanca | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R003.html">Salmón al horno con verduras</a></h2>
+                <p>horno | Mediterranea | pescado azul | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 9</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R004.html">Espaguetis carbonara</a></h2>
+                <p>pasta | Italiana | huevo y carne procesada | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score low">N 5</span>
+                <span class="score low">S 5</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R036.html">Pasta con salmón</a></h2>
+                <p>pasta | Mediterranea | pescado azul | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R035.html">Pasta con verduras asadas</a></h2>
+                <p>pasta | Mediterranea | lacteo/opcional | verano-otono</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score high">S 8</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R010.html">Sandwich de pesto, mozzarella y tomates asados</a></h2>
+                <p>sandwich | Italiana | lacteo | verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 6</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R007.html">Sandwich vegetal</a></h2>
+                <p>sandwich | Mediterranea | huevo/legumbre | primavera-verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 7</span>
+                <span class="score medium">S 7</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R026.html">Albóndigas de pescado</a></h2>
+                <p>sarten | Mediterranea | pescado blanco | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R024.html">Bacalao con tomate</a></h2>
+                <p>sarten | Mediterranea | pescado blanco | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R018.html">Espinacas a la crema</a></h2>
+                <p>sarten | Mediterranea | lacteo | invierno</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 7</span>
+                <span class="score medium">S 7</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R029.html">Fajitas de pollo</a></h2>
+                <p>sarten | Mexicana suave | carne blanca | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 7</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R013.html">Hamburguesas de garbanzo</a></h2>
+                <p>sarten | Mediterranea | legumbre | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R017.html">Patatas revolconas</a></h2>
+                <p>sarten | Mediterranea | cerdo procesado | invierno</p>
+              </div>
+              <div class="score-row">
+                <span class="score low">N 5</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R005.html">Pisto con huevo</a></h2>
+                <p>sarten | Mediterranea | huevo | verano-otono</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score high">S 8</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R041.html">Quesadillas de verduras</a></h2>
+                <p>sarten | Mexicana suave | lacteo/legumbre | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 7</span>
+                <span class="score medium">S 7</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R025.html">Salmón teriyaki suave</a></h2>
+                <p>sarten | Japonesa suave | pescado azul | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R014.html">Ramen casero</a></h2>
+                <p>sopa | Japonesa suave | mixto | invierno</p>
+              </div>
+              <div class="score-row">
+                <span class="score medium">N 7</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R016.html">Tortilla de calabacín</a></h2>
+                <p>tortilla | Mediterranea | huevo | verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score high">S 8</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R040.html">Tosta de aguacate y huevo</a></h2>
+                <p>tosta | Mediterranea | huevo | todo el ano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score medium">S 6</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R031.html">Menestra de verduras</a></h2>
+                <p>verduras | Mediterranea | huevo/opcional | primavera</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score high">S 8</span>
+              </div>
+            </article>
+            
+            <article class="recipe-card">
+              <div>
+                <h2><a href="recipe_pages/R033.html">Ratatouille</a></h2>
+                <p>verduras | Francesa mediterranea | ninguno | verano</p>
+              </div>
+              <div class="score-row">
+                <span class="score high">N 8</span>
+                <span class="score high">S 9</span>
+              </div>
+            </article>
+            </div>
+  </main>
+</body>
+</html>
