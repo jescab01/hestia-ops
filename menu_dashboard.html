@@ -232,6 +232,137 @@
     }
     .empty-block { --block-color: #fff; --block-ink: var(--muted); }
     .routine-time { color: inherit; opacity: .72; font-weight: 900; white-space: nowrap; font-size: 10px; }
+    .routine-panel.routine-enhanced .routine-nav,
+    .routine-panel.routine-enhanced > .routine-grid { display: none; }
+    .routine-dashboard { display: grid; gap: 16px; }
+    .routine-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .routine-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .routine-chip::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      background: var(--chip-color);
+    }
+    .routine-chip.c-baby { --chip-color: #1f7a4d; }
+    .routine-chip.c-work { --chip-color: #9a6700; }
+    .routine-chip.c-house { --chip-color: #7c3a92; }
+    .routine-chip.c-personal { --chip-color: #2864a8; }
+    .routine-chip.c-institution { --chip-color: #08746b; }
+    .routine-today {
+      display: grid;
+      grid-template-columns: minmax(230px, 320px) 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .routine-today-card,
+    .routine-summary,
+    .routine-week {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 14px;
+    }
+    .routine-today-card h3,
+    .routine-summary h3,
+    .routine-week h3 { margin-bottom: 4px; }
+    .routine-now {
+      margin-top: 14px;
+      border: 1px solid rgba(40,100,168,.28);
+      border-radius: 8px;
+      padding: 12px;
+      background: #f4f8ff;
+    }
+    .routine-now strong { display: block; font-size: 18px; margin-bottom: 4px; }
+    .routine-lanes { display: grid; gap: 9px; }
+    .routine-lane {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 9px;
+      align-items: center;
+    }
+    .routine-person {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .routine-segments {
+      display: flex;
+      min-height: 40px;
+      gap: 3px;
+      overflow: hidden;
+    }
+    .routine-segment {
+      flex: var(--duration) 1 26px;
+      min-width: 28px;
+      border: 1px solid rgba(31,41,51,.10);
+      border-radius: 6px;
+      padding: 5px 6px;
+      background: var(--cat-bg);
+      color: var(--cat-ink);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+      overflow: hidden;
+    }
+    .routine-segment small { display: block; opacity: .72; font-size: 10px; font-weight: 900; white-space: nowrap; }
+    .routine-segment.is-now { outline: 2px solid var(--blue); outline-offset: 1px; }
+    .routine-segment.is-empty { background: #f8fafc; color: #98a2b3; }
+    .routine-segment.c-baby { --cat-bg: #e8f5ee; --cat-ink: #145237; }
+    .routine-segment.c-work { --cat-bg: #fff4d6; --cat-ink: #7a4d00; }
+    .routine-segment.c-house { --cat-bg: #f3e8fb; --cat-ink: #613071; }
+    .routine-segment.c-personal { --cat-bg: #e7f0ff; --cat-ink: #244f82; }
+    .routine-segment.c-institution { --cat-bg: #e8f7f4; --cat-ink: #075b54; }
+    .routine-week { overflow-x: auto; }
+    .routine-week-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(210px, 1fr));
+      gap: 10px;
+      min-width: 920px;
+      margin-top: 12px;
+    }
+    .routine-week-day {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+    }
+    .routine-week-day summary {
+      list-style: none;
+      cursor: default;
+      margin-bottom: 9px;
+      font-weight: 900;
+    }
+    .routine-week-day summary::-webkit-details-marker { display: none; }
+    .routine-day-label { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .routine-day-label span { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .routine-week-lanes { display: grid; gap: 8px; }
+    .routine-week-lanes .routine-lane { grid-template-columns: 54px 1fr; gap: 6px; }
+    .routine-week-lanes .routine-segments { min-height: 34px; }
+    .routine-week-lanes .routine-segment { padding: 4px 5px; font-size: 10px; }
+    .routine-metrics { display: grid; grid-template-columns: repeat(2, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+    .routine-person-card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+    .routine-person-card h4 { margin: 0 0 10px; font-size: 14px; }
+    .routine-bar-row { display: grid; grid-template-columns: 86px 1fr 48px; gap: 8px; align-items: center; margin-top: 7px; font-size: 12px; }
+    .routine-bar-track { height: 9px; border-radius: 999px; background: #eef1f4; overflow: hidden; }
+    .routine-bar { height: 100%; width: var(--bar-width); background: var(--bar-color); }
+    .routine-bar.c-baby { --bar-color: #1f7a4d; }
+    .routine-bar.c-work { --bar-color: #9a6700; }
+    .routine-bar.c-house { --bar-color: #7c3a92; }
+    .routine-bar.c-personal { --bar-color: #2864a8; }
     .shopping-grid { column-width: 280px; column-gap: 16px; }
     .shopping-group { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: inline-block; width: 100%; margin: 0 0 16px; break-inside: avoid; background: #fff; }
     .shopping-group h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -296,6 +427,23 @@
       .routine-list { max-height: 250px; }
       .routine-block { grid-template-columns: 1fr; gap: 2px; padding: 4px; font-size: 10px; }
       .routine-time { font-size: 9px; }
+      .routine-today { grid-template-columns: 1fr; }
+      .routine-toolbar { gap: 6px; }
+      .routine-chip { font-size: 11px; padding: 3px 7px; }
+      .routine-today-card,
+      .routine-summary,
+      .routine-week { padding: 12px; }
+      .routine-lane,
+      .routine-week-lanes .routine-lane { grid-template-columns: 1fr; gap: 5px; }
+      .routine-segments { display: grid; grid-template-columns: 1fr; overflow: visible; }
+      .routine-segment { min-width: 0; }
+      .routine-week { overflow: visible; }
+      .routine-week-grid { display: grid; grid-template-columns: 1fr; min-width: 0; }
+      .routine-week-day:not([open]) .routine-week-lanes { display: none; }
+      .routine-week-day summary { cursor: pointer; margin-bottom: 0; }
+      .routine-week-day[open] summary { margin-bottom: 9px; }
+      .routine-metrics { grid-template-columns: 1fr; }
+      .routine-bar-row { grid-template-columns: 76px 1fr 42px; }
       .calendar-grid { grid-template-columns: repeat(7, minmax(28px, 1fr)); width: 100%; gap: 4px; }
       .calendar-cell { width: 100%; height: 32px; }
       .table-wrap { overflow: visible; }
@@ -323,21 +471,24 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="assets/hestia.css">
 </head>
-<body id="top">
+<body id="top" class="dashboard-page">
   <header>
     <h1>Hestia Ops</h1>
     <p class="lead">Panel local generado desde Excel/CSV. Pensado para revisar el plan, las adaptaciones del bebe y los criterios de nutricion y sostenibilidad.</p>
     <p class="lead">Actualizado: 2026-06-08</p>
-    <nav class="top-nav" aria-label="Secciones principales">
-      <a class="nav-button" href="#calendario">Calendario</a>
-      <a class="nav-button" href="#rutinas">Rutinas</a>
-      <a class="nav-button" href="#plan">Plan semanal</a>
-      <a class="nav-button" href="#compra">Compra</a>
-      <a class="nav-button" href="#bebe">Bebe</a>
-      <a class="nav-button" href="recipes.html">Recetas</a>
-      <a class="nav-button" href="matei_checklist.html">Checklist Matei</a>
-    </nav>
+  <nav class="app-nav page-links" aria-label="Paginas principales">
+    <a href="rutinas.html">Rutinas</a>
+    <a href="recipes.html">Recetas</a>
+    <a href="matei_checklist.html">Checklist Matei</a>
+  </nav>
+  <nav class="top-nav floating-nav" aria-label="Secciones del dashboard">
+    <a class="nav-button" href="#calendario">Calendario</a>
+    <a class="nav-button" href="#plan">Plan semanal</a>
+    <a class="nav-button" href="#compra">Compra</a>
+    <a class="nav-button" href="#bebe">Bebe</a>
+  </nav>
   </header>
   <main>
     <div class="overview-grid">
@@ -368,634 +519,24 @@
             </div>
             </div>
     </section>
-    
-      
-    <section class="routine-panel" id="rutinas">
-      <div class="section-heading">
-        <div>
-          <h2>Rutinas</h2>
-          <p class="sub">Foto compacta del horario entre semana desde Cuidados.xlsx (May26-).</p>
-        </div>
-        <div class="routine-nav" aria-label="Navegar rutinas">
-          <button class="routine-arrow" type="button" data-routine-step="-1" aria-label="Dias anteriores">‹</button>
-          <button class="routine-arrow" type="button" data-routine-step="1" aria-label="Dias siguientes">›</button>
+    <section class="two-col baby-summary" id="bebe">
+      <div>
+        <h2>Bebe</h2>
+        <div class="metric-row">
+          <div class="metric"><span>21</span><small>probados</small></div>
+          <div class="metric"><span>24</span><small>pendientes</small></div>
         </div>
       </div>
-      <div class="routine-grid">
-            <article class="routine-day day-lunes" data-routine-day="0">
-              <h3>Lunes <span>16h 00m</span></h3>
-              <ul class="routine-list">
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">06:30-07:00</span>
-              <span>Alina: Mate | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">07:00-07:30</span>
-              <span>Alina: Mate-Dsayno | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">07:30-08:00</span>
-              <span>Alina: Trabajo | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">08:00-08:30</span>
-              <span>Alina: Trabajo | Jescab: Mate-Dsayno</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">08:30-09:00</span>
-              <span>Alina: Trabajo | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">09:00-09:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">09:30-10:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Fruta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">10:00-10:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:65px;">
-              <span class="routine-time">10:30-12:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">12:00-13:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Comida</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">13:00-13:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">13:30-14:00</span>
-              <span>Alina: Trabajo | Jescab: MEET | Guarde: Siesta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">14:00-14:30</span>
-              <span>Alina: Trabajo | Jescab: MEET</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">14:30-15:00</span>
-              <span>Alina: Mate | Jescab: MEET</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">15:00-15:30</span>
-              <span>Alina: Mate | Jescab: Comida</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">15:30-16:00</span>
-              <span>Alina: COMER | Jescab: COMER</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">16:00-17:00</span>
-              <span>Alina: SIESTA | Jescab: SIESTA</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">17:00-18:00</span>
-              <span>Alina: Mate | Jescab: Pre-Cocinar</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:65px;">
-              <span class="routine-time">18:00-19:30</span>
-              <span>Alina: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">19:30-20:00</span>
-              <span>Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">20:00-20:30</span>
-              <span>Jescab: Baño BB</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">20:30-21:00</span>
-              <span>Jescab: Dormir BB</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">21:00-21:30</span>
-              <span>Jescab: Recoger</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">21:30-22:00</span>
-              <span>Jescab: Cocinar</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">22:00-22:30</span>
-              <span>Alina: CENAR | Jescab: CENAR</span>
-            </li>
-            </ul>
-            </article>
-            
-            <article class="routine-day day-martes" data-routine-day="1">
-              <h3>Martes <span>16h 00m</span></h3>
-              <ul class="routine-list">
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">06:30-07:00</span>
-              <span>Alina: Mate | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">07:00-07:30</span>
-              <span>Alina: Mate-Dsayno | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">07:30-08:00</span>
-              <span>Alina: Trabajo | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">08:00-08:30</span>
-              <span>Alina: Trabajo | Jescab: Mate-Dsayno</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">08:30-09:00</span>
-              <span>Alina: Trabajo | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">09:00-09:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">09:30-10:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Fruta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">10:00-10:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:65px;">
-              <span class="routine-time">10:30-12:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">12:00-13:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Comida</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">13:00-14:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">14:00-14:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">14:30-15:00</span>
-              <span>Alina: Mate | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">15:00-15:30</span>
-              <span>Alina: Mate | Jescab: Comida</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">15:30-16:00</span>
-              <span>Alina: COMER | Jescab: COMER</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">16:00-17:00</span>
-              <span>Alina: SIESTA | Jescab: SIESTA</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">17:00-18:00</span>
-              <span>Alina: Pre-Cocinar | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:65px;">
-              <span class="routine-time">18:00-19:30</span>
-              <span>Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">19:30-20:00</span>
-              <span>Alina: Mate | Jescab: Tenis</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">20:00-20:30</span>
-              <span>Alina: Baño BB | Jescab: Tenis</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">20:30-21:00</span>
-              <span>Alina: Dormir BB | Jescab: Tenis</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">21:00-21:30</span>
-              <span>Alina: Recoger | Jescab: Tenis</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">21:30-22:00</span>
-              <span>Alina: Cocinar | Jescab: Tenis</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">22:00-22:30</span>
-              <span>Alina: CENAR | Jescab: CENAR</span>
-            </li>
-            </ul>
-            </article>
-            
-            <article class="routine-day day-miercoles" data-routine-day="2">
-              <h3>Miércoles <span>16h 00m</span></h3>
-              <ul class="routine-list">
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">06:30-07:00</span>
-              <span>Alina: Mate | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">07:00-07:30</span>
-              <span>Alina: Mate-Dsayno | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">07:30-08:00</span>
-              <span>Alina: Trabajo | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">08:00-08:30</span>
-              <span>Alina: Trabajo | Jescab: Mate-Dsayno</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">08:30-09:00</span>
-              <span>Alina: Trabajo | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">09:00-09:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">09:30-10:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Fruta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">10:00-10:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:65px;">
-              <span class="routine-time">10:30-12:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">12:00-13:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Comida</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">13:00-14:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">14:00-14:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">14:30-15:00</span>
-              <span>Alina: Mate | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">15:00-15:30</span>
-              <span>Alina: Mate | Jescab: Comida</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">15:30-16:00</span>
-              <span>Alina: COMER | Jescab: COMER</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">16:00-17:00</span>
-              <span>Alina: SIESTA | Jescab: SIESTA</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">17:00-18:00</span>
-              <span>Alina: Mate | Jescab: Pre-Cocinar</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:65px;">
-              <span class="routine-time">18:00-19:30</span>
-              <span>Alina: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">19:30-20:00</span>
-              <span>Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">20:00-20:30</span>
-              <span>Jescab: Baño BB</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">20:30-21:00</span>
-              <span>Jescab: Dormir BB</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">21:00-21:30</span>
-              <span>Jescab: Recoger</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">21:30-22:00</span>
-              <span>Jescab: Cocinar</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">22:00-22:30</span>
-              <span>Alina: CENAR | Jescab: CENAR</span>
-            </li>
-            </ul>
-            </article>
-            
-            <article class="routine-day day-jueves" data-routine-day="3">
-              <h3>Jueves <span>16h 00m</span></h3>
-              <ul class="routine-list">
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">06:30-07:00</span>
-              <span>Alina: Mate | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">07:00-07:30</span>
-              <span>Alina: Mate-Dsayno | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">07:30-08:00</span>
-              <span>Alina: Trabajo | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">08:00-08:30</span>
-              <span>Alina: Trabajo | Jescab: Mate-Dsayno</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">08:30-09:00</span>
-              <span>Alina: Trabajo | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">09:00-09:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">09:30-10:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Fruta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">10:00-10:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:65px;">
-              <span class="routine-time">10:30-12:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">12:00-13:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Comida</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">13:00-14:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">14:00-14:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">14:30-15:00</span>
-              <span>Alina: Mate | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">15:00-15:30</span>
-              <span>Alina: Mate | Jescab: Comida</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">15:30-16:00</span>
-              <span>Alina: COMER | Jescab: COMER</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">16:00-17:00</span>
-              <span>Alina: SIESTA | Jescab: SIESTA</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">17:00-18:00</span>
-              <span>Alina: Pre-Cocinar | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:65px;">
-              <span class="routine-time">18:00-19:30</span>
-              <span>Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">19:30-20:00</span>
-              <span>Alina: Mate | Jescab: Tenis</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">20:00-20:30</span>
-              <span>Alina: Baño BB | Jescab: Tenis</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">20:30-21:00</span>
-              <span>Alina: Dormir BB | Jescab: Tenis</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">21:00-21:30</span>
-              <span>Alina: Recoger | Jescab: Tenis</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">21:30-22:00</span>
-              <span>Alina: Cocinar | Jescab: Tenis</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">22:00-22:30</span>
-              <span>Alina: CENAR | Jescab: CENAR</span>
-            </li>
-            </ul>
-            </article>
-            
-            <article class="routine-day day-viernes" data-routine-day="4">
-              <h3>Viernes <span>12h 30m</span></h3>
-              <ul class="routine-list">
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">06:30-07:00</span>
-              <span>Alina: Mate | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">07:00-07:30</span>
-              <span>Alina: Mate-Dsayno | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">07:30-08:00</span>
-              <span>Alina: Trabajo | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">08:00-08:30</span>
-              <span>Alina: Trabajo | Jescab: Mate-Dsayno</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">08:30-09:00</span>
-              <span>Alina: Trabajo | Jescab: Mate</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">09:00-09:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">09:30-10:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Fruta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">10:00-10:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:65px;">
-              <span class="routine-time">10:30-12:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">12:00-13:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Comida</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">13:00-14:00</span>
-              <span>Alina: Trabajo | Jescab: Trabajo | Guarde: Siesta</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#FFFFCC; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">14:00-14:30</span>
-              <span>Alina: Trabajo | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">14:30-15:00</span>
-              <span>Alina: Mate | Jescab: Trabajo</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#d9ead3; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">15:00-15:30</span>
-              <span>Alina: Mate | Jescab: Comida</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">15:30-16:00</span>
-              <span>Alina: COMER | Jescab: COMER</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:43px;">
-              <span class="routine-time">16:00-17:00</span>
-              <span>Alina: SIESTA | Jescab: SIESTA</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">20:00-20:30</span>
-              <span>Jescab: Baño BB</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#eef7e9; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">20:30-21:00</span>
-              <span>Alina: Dormir BB | Jescab: Recoger</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#f0e6f7; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">21:00-21:30</span>
-              <span>Jescab: Cocinar</span>
-            </li>
-            
-            <li class="routine-block" style="--block-color:#ffffff; --block-ink:#1f2933; --block-height:26px;">
-              <span class="routine-time">22:00-22:30</span>
-              <span>Alina: CENAR | Jescab: CENAR</span>
-            </li>
-            </ul>
-            </article>
-            </div>
+      <div>
+        <h3>Proximos alimentos posibles</h3>
+        <ul class="compact-list"><li><strong>coliflor</strong><span>verdura | muy cocida en ramilletes blandos</span></li><li><strong>espinacas</strong><span>verdura | bien cocidas y picadas; racion pequena</span></li><li><strong>tomate</strong><span>verdura | pelado, maduro, sin sal</span></li><li><strong>pasta de trigo</strong><span>cereal | muy cocida, piezas manejables</span></li><li><strong>lentejas</strong><span>legumbre | cocidas y chafadas</span></li><li><strong>merluza</strong><span>pescado | sin espinas, desmigada</span></li><li><strong>bacalao fresco</strong><span>pescado | fresco o desalado, sin sal</span></li><li><strong>yogur natural</strong><span>lacteo | natural, sin azucar, pasteurizado</span></li><li><strong>cacahuete</strong><span>fruto seco | crema 100% diluida, nunca entero</span></li><li><strong>almendra</strong><span>fruto seco | molida o crema diluida, nunca entera</span></li><li><strong>sesamo</strong><span>semilla | tahini muy diluido en pequena cantidad</span></li><li><strong>guisantes</strong><span>legumbre | muy cocidos y chafados, no enteros duros</span></li></ul>
+      </div>
     </section>
     
-    </div>
     
+
+    
+      
     <section id="plan">
       <div class="section-heading">
         <div>
@@ -1721,21 +1262,6 @@
     </section>
     
     
-    <section class="two-col" id="bebe">
-      <div>
-        <h2>Bebe</h2>
-        <div class="metric-row">
-          <div class="metric"><span>21</span><small>probados</small></div>
-          <div class="metric"><span>24</span><small>pendientes</small></div>
-        </div>
-      </div>
-      <div>
-        <h3>Proximos alimentos posibles</h3>
-        <ul class="compact-list"><li><strong>coliflor</strong><span>verdura | muy cocida en ramilletes blandos</span></li><li><strong>espinacas</strong><span>verdura | bien cocidas y picadas; racion pequena</span></li><li><strong>tomate</strong><span>verdura | pelado, maduro, sin sal</span></li><li><strong>pasta de trigo</strong><span>cereal | muy cocida, piezas manejables</span></li><li><strong>lentejas</strong><span>legumbre | cocidas y chafadas</span></li><li><strong>merluza</strong><span>pescado | sin espinas, desmigada</span></li><li><strong>bacalao fresco</strong><span>pescado | fresco o desalado, sin sal</span></li><li><strong>yogur natural</strong><span>lacteo | natural, sin azucar, pasteurizado</span></li><li><strong>cacahuete</strong><span>fruto seco | crema 100% diluida, nunca entero</span></li><li><strong>almendra</strong><span>fruto seco | molida o crema diluida, nunca entera</span></li><li><strong>sesamo</strong><span>semilla | tahini muy diluido en pequena cantidad</span></li><li><strong>guisantes</strong><span>legumbre | muy cocidos y chafados, no enteros duros</span></li></ul>
-      </div>
-    </section>
-    
-    
     <section id="recetas-destacadas">
       <h2>Recetas fuertes de la base</h2>
       <div class="recipe-grid">
@@ -1885,28 +1411,234 @@
     });
     showMonth(0);
 
+    const routinePanel = document.querySelector(".routine-panel");
     const routineDays = Array.from(document.querySelectorAll(".routine-day"));
-    const routineArrows = Array.from(document.querySelectorAll(".routine-arrow"));
-    const todayDay = new Date().getDay();
-    const currentWorkday = todayDay === 0 ? 4 : Math.min(4, Math.max(0, todayDay - 1));
-    let routineStart = Math.max(0, Math.min(2, currentWorkday - 1));
+    const routinePeople = ["Alina", "Jescab", "Guarde"];
+    const routineCategoryLabels = {
+      baby: "Cuidado bebe",
+      work: "Trabajo",
+      house: "Casa/cocina",
+      personal: "Personal/descanso",
+      institution: "Guarde",
+    };
 
-    function showRoutineWindow(startIndex) {
-      routineStart = Math.max(0, Math.min(Math.max(0, routineDays.length - 3), startIndex));
-      routineDays.forEach((day) => {
-        const dayIndex = Number(day.dataset.routineDay || 0);
-        day.classList.toggle("visible", dayIndex >= routineStart && dayIndex < routineStart + 3);
-      });
-      routineArrows.forEach((button) => {
-        const nextIndex = routineStart + Number(button.dataset.routineStep || 0);
-        button.disabled = nextIndex < 0 || nextIndex > routineDays.length - 3;
-      });
+    function routineMinutes(label) {
+      const parts = String(label || "").split(":").map(Number);
+      if (parts.length !== 2 || parts.some(Number.isNaN)) {
+        return 0;
+      }
+      return parts[0] * 60 + parts[1];
     }
 
-    routineArrows.forEach((button) => {
-      button.addEventListener("click", () => showRoutineWindow(routineStart + Number(button.dataset.routineStep || 0)));
-    });
-    showRoutineWindow(routineStart);
+    function routineTimeLabel(minutes) {
+      const hour = Math.floor(minutes / 60);
+      const minute = minutes % 60;
+      return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+    }
+
+    function routineDurationLabel(minutes) {
+      const hours = Math.floor(minutes / 60);
+      const rest = minutes % 60;
+      if (!hours) {
+        return `${rest}m`;
+      }
+      return rest ? `${hours}h ${String(rest).padStart(2, "0")}m` : `${hours}h`;
+    }
+
+    function routineCategory(person, label) {
+      const text = String(label || "").toLowerCase();
+      if (person === "Guarde" && text) {
+        return "institution";
+      }
+      if (["mate", "mate-dsayno", "bano bb", "baño bb", "dormir bb"].some((item) => text.includes(item))) {
+        return "baby";
+      }
+      if (text.includes("trabajo") || text.includes("meet")) {
+        return "work";
+      }
+      if (["cocinar", "pre-cocinar", "recoger"].some((item) => text.includes(item))) {
+        return "house";
+      }
+      if (["tenis", "free", "siesta", "comer", "cenar", "comida"].some((item) => text.includes(item))) {
+        return "personal";
+      }
+      return text ? "personal" : "empty";
+    }
+
+    function parseRoutineDay(day) {
+      const title = (day.querySelector("h3")?.childNodes[0]?.textContent || "").trim();
+      const blocks = Array.from(day.querySelectorAll(".routine-block")).map((block) => {
+        const time = block.querySelector(".routine-time")?.textContent.trim() || "";
+        const summary = block.querySelector(".routine-time + span")?.textContent.trim() || "";
+        const [startLabel, endLabel] = time.split("-");
+        const start = routineMinutes(startLabel);
+        const end = routineMinutes(endLabel);
+        const entries = {};
+        summary.split("|").map((piece) => piece.trim()).filter(Boolean).forEach((piece) => {
+          const separator = piece.indexOf(":");
+          if (separator < 0) {
+            return;
+          }
+          const person = piece.slice(0, separator).trim();
+          const label = piece.slice(separator + 1).trim();
+          entries[person] = {
+            label,
+            category: routineCategory(person, label),
+          };
+        });
+        return { start, end, entries };
+      }).filter((block) => block.end > block.start);
+      return {
+        title,
+        index: Number(day.dataset.routineDay || 0),
+        blocks,
+      };
+    }
+
+    function entriesForPerson(day, person) {
+      const blocks = day.blocks.map((block) => {
+        const entry = block.entries[person];
+        return {
+          start: block.start,
+          end: block.end,
+          label: entry?.label || "Libre",
+          category: entry?.category || "empty",
+        };
+      });
+      const compacted = [];
+      blocks.forEach((block) => {
+        const previous = compacted[compacted.length - 1];
+        if (previous && previous.label === block.label && previous.category === block.category && previous.end === block.start) {
+          previous.end = block.end;
+          return;
+        }
+        compacted.push({ ...block });
+      });
+      return compacted;
+    }
+
+    function renderSegments(day, person, currentMinutes, showEmpty) {
+      return entriesForPerson(day, person).filter((entry) => showEmpty || entry.category !== "empty").map((entry) => {
+        const duration = entry.end - entry.start;
+        const isNow = currentMinutes >= entry.start && currentMinutes < entry.end;
+        return `
+          <span class="routine-segment c-${entry.category}${isNow ? " is-now" : ""}${entry.category === "empty" ? " is-empty" : ""}" style="--duration:${duration}">
+            <small>${routineTimeLabel(entry.start)}-${routineTimeLabel(entry.end)}</small>
+            ${entry.label}
+          </span>
+        `;
+      }).join("") || '<span class="routine-segment is-empty" style="--duration:30"><small>--</small>Libre</span>';
+    }
+
+    function renderLanes(day, currentMinutes, compactEmpty) {
+      return routinePeople.map((person) => `
+        <div class="routine-lane">
+          <span class="routine-person">${person}</span>
+          <div class="routine-segments">${renderSegments(day, person, currentMinutes, !compactEmpty)}</div>
+        </div>
+      `).join("");
+    }
+
+    function loadTotals(days) {
+      const totals = {
+        Alina: { baby: 0, work: 0, house: 0, personal: 0 },
+        Jescab: { baby: 0, work: 0, house: 0, personal: 0 },
+      };
+      days.forEach((day) => {
+        day.blocks.forEach((block) => {
+          ["Alina", "Jescab"].forEach((person) => {
+            const entry = block.entries[person];
+            if (!entry || !(entry.category in totals[person])) {
+              return;
+            }
+            totals[person][entry.category] += block.end - block.start;
+          });
+        });
+      });
+      return totals;
+    }
+
+    function renderSummary(days) {
+      const totals = loadTotals(days);
+      const maxMinutes = Math.max(1, ...Object.values(totals).flatMap((personTotals) => Object.values(personTotals)));
+      return `
+        <section class="routine-summary" aria-label="Resumen de carga semanal">
+          <h3>Carga semanal</h3>
+          <span class="sub">Horas acumuladas por categoria desde los bloques visibles.</span>
+          <div class="routine-metrics">
+            ${Object.entries(totals).map(([person, personTotals]) => `
+              <article class="routine-person-card">
+                <h4>${person}</h4>
+                ${Object.entries(personTotals).map(([category, minutes]) => `
+                  <div class="routine-bar-row">
+                    <span>${routineCategoryLabels[category]}</span>
+                    <span class="routine-bar-track"><span class="routine-bar c-${category}" style="--bar-width:${Math.round((minutes / maxMinutes) * 100)}%"></span></span>
+                    <strong>${routineDurationLabel(minutes)}</strong>
+                  </div>
+                `).join("")}
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderRoutineDashboard(days) {
+      if (!routinePanel || !days.length) {
+        return;
+      }
+      const todayIndex = new Date().getDay();
+      const workdayIndex = todayIndex === 0 ? 4 : Math.min(4, Math.max(0, todayIndex - 1));
+      const selectedDay = days.find((day) => day.index === workdayIndex) || days[0];
+      const now = new Date();
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+      const activeBlock = selectedDay.blocks.find((block) => currentMinutes >= block.start && currentMinutes < block.end);
+      const nextBlock = selectedDay.blocks.find((block) => block.start > currentMinutes);
+      const focusBlock = activeBlock || nextBlock || selectedDay.blocks[0];
+      const focusLabel = activeBlock ? "Ahora" : nextBlock ? "Siguiente" : "Primera rutina";
+      const dashboard = document.createElement("div");
+      dashboard.className = "routine-dashboard";
+      dashboard.innerHTML = `
+        <div class="routine-toolbar" aria-label="Categorias de rutina">
+          <span class="routine-chip c-baby">Bebe</span>
+          <span class="routine-chip c-work">Trabajo</span>
+          <span class="routine-chip c-house">Casa/cocina</span>
+          <span class="routine-chip c-personal">Personal</span>
+          <span class="routine-chip c-institution">Guarde</span>
+        </div>
+        <div class="routine-today">
+          <article class="routine-today-card">
+            <h3>Hoy: ${selectedDay.title}</h3>
+            <span class="sub">Separado por Alina, Jescab y Guarde.</span>
+            <div class="routine-now">
+              <strong>${focusLabel}</strong>
+              <span>${focusBlock ? `${routineTimeLabel(focusBlock.start)}-${routineTimeLabel(focusBlock.end)}` : "Sin bloques para hoy"}</span>
+            </div>
+          </article>
+          <article class="routine-today-card">
+            <h3>Rutina de hoy</h3>
+            <div class="routine-lanes">${renderLanes(selectedDay, currentMinutes, false)}</div>
+          </article>
+        </div>
+        <section class="routine-week" aria-label="Vista semanal de rutinas">
+          <h3>Semana</h3>
+          <span class="sub">Vista por persona y dia; los bloques consecutivos iguales se agrupan.</span>
+          <div class="routine-week-grid">
+            ${days.map((day) => `
+              <details class="routine-week-day" open>
+                <summary><span class="routine-day-label">${day.title}<span>${routineDurationLabel(day.blocks.reduce((sum, block) => sum + block.end - block.start, 0))}</span></span></summary>
+                <div class="routine-week-lanes">${renderLanes(day, -1, true)}</div>
+              </details>
+            `).join("")}
+          </div>
+        </section>
+        ${renderSummary(days)}
+      `;
+      routinePanel.classList.add("routine-enhanced");
+      routinePanel.appendChild(dashboard);
+    }
+
+    renderRoutineDashboard(routineDays.map(parseRoutineDay));
 
     const backTop = document.querySelector(".back-top");
     function updateBackTop() {
