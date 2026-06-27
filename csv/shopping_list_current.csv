@@ -1,51 +1,33 @@
 ﻿week_id,item,quantity,unit,ingredient_group,needed_for,in_inventory,buy,notes
-2026-06-07_sunday_start,arroz,,,carb,"Risotto de setas, Poke bowl con atún",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,arroz basmati,,,carb,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,fideos,,,carb,"Puchero, Ramen casero",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,maiz,,,carb,Quesadillas de verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,pan,,,carb,Sandwich vegetal,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,pasta,,,carb,Espaguetis carbonara,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,patata,,,carb,"Puchero, Crema de calabacín, Crema de calabaza, Pollo al horno con verduras",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,tortillas de trigo,,,carb,Quesadillas de verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,aceite de coco o aceite de oliva,,,fat,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,leche de coco,,,fat,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,limon,,,fruit,Poke bowl con atún,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,caldo de verduras,,,pantry,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,sal,,,pantry,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,alubias opcionales,,,protein,Quesadillas de verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,atun,,,protein,Poke bowl con atún,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,edamame,,,protein,Poke bowl con atún,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,garbanzos,,,protein,Puchero,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,huevo,,,protein,"Espaguetis carbonara, Sandwich vegetal, Ramen casero",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,hummus,,,protein,Sandwich vegetal,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,lenteja roja,,,protein,Crema de calabaza,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,lentejas rojas,,,protein,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,panceta,,,protein,Espaguetis carbonara,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,pollo,,,protein,"Puchero, Ramen casero, Pollo al horno con verduras",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,quesito,,,protein,Crema de calabacín,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,queso,,,protein,"Risotto de setas, Quesadillas de verduras",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,ternera,,,protein,Puchero,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,yogur,,,protein,"Crema de calabacín, Crema de calabaza",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,salsa de soja,,,sauce,Poke bowl con atún,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,sesamo,,,seed,Poke bowl con atún,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,curcuma,,,spice,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,curry en polvo,,,spice,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,jengibre en polvo,,,spice,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,mostaza en grano,,,spice,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,pimenton dulce,,,spice,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,aguacate,,,vegetable,"Sandwich vegetal, Poke bowl con atún",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,ajo,,,vegetable,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,apio,,,vegetable,Puchero,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,calabacin,,,vegetable,"Crema de calabacín, Pollo al horno con verduras, Quesadillas de verduras",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,calabaza,,,vegetable,Crema de calabaza,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,cebolla,,,vegetable,"Crema de calabaza, Pollo al horno con verduras, Risotto de setas, Quesadillas de verduras",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,cebolla morada,,,vegetable,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,espinacas,,,vegetable,Ramen casero,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,lechuga,,,vegetable,Sandwich vegetal,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,pepino,,,vegetable,Poke bowl con atún,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,pimiento,,,vegetable,Quesadillas de verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,puerro,,,vegetable,"Puchero, Crema de calabacín",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,setas,,,vegetable,"Ramen casero, Risotto de setas",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,tomate,,,vegetable,Sandwich vegetal,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,tomate triturado,,,vegetable,Dahl de lentejas rojas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
-2026-06-07_sunday_start,zanahoria,,,vegetable,"Puchero, Crema de calabaza, Ramen casero, Pollo al horno con verduras, Poke bowl con atún",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,arroz,,,carb,Ensalada templada de lentejas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,maiz,,,carb,Quesadillas de verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,pan,,,carb,"Tosta de aguacate y huevo, Gazpacho y tortilla",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,pan pita,,,carb,Hummus con crudités,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,pasta,,,carb,Pasta con verduras asadas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,patata,,,carb,"Salmón al horno con verduras, Crema de calabacín, Crema de calabaza, Alubias blancas con verduras, Ensalada templada de lentejas, Merluza al horno, Pollo al horno con verduras, Gazpacho y tortilla, Ensalada campera",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,tortillas de trigo,,,carb,Quesadillas de verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,alubias blancas,,,protein,Alubias blancas con verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,alubias opcionales,,,protein,Quesadillas de verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,atun opcional,,,protein,Ensalada campera,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,garbanzos,,,protein,Hummus con crudités,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,huevo,,,protein,"Tosta de aguacate y huevo, Gazpacho y tortilla, Ensalada campera",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,lenteja roja,,,protein,Crema de calabaza,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,lentejas,,,protein,Ensalada templada de lentejas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,merluza,,,protein,Merluza al horno,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,pollo,,,protein,Pollo al horno con verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,quesito,,,protein,Crema de calabacín,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,queso,,,protein,Quesadillas de verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,queso opcional,,,protein,Pasta con verduras asadas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,salmon,,,protein,Salmón al horno con verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,yogur,,,protein,"Crema de calabacín, Crema de calabaza",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,acelga,,,vegetable,Alubias blancas con verduras,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,aguacate,,,vegetable,Tosta de aguacate y huevo,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,berenjena,,,vegetable,Pasta con verduras asadas,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,calabacin,,,vegetable,"Salmón al horno con verduras, Crema de calabacín, Merluza al horno, Pollo al horno con verduras, Pasta con verduras asadas, Quesadillas de verduras",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,calabaza,,,vegetable,Crema de calabaza,no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,cebolla,,,vegetable,"Salmón al horno con verduras, Crema de calabaza, Merluza al horno, Pollo al horno con verduras, Quesadillas de verduras, Ensalada campera",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,pepino,,,vegetable,"Hummus con crudités, Gazpacho y tortilla",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,pimiento,,,vegetable,"Ensalada templada de lentejas, Pasta con verduras asadas, Hummus con crudités, Quesadillas de verduras, Gazpacho y tortilla, Ensalada campera",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,puerro,,,vegetable,"Crema de calabacín, Alubias blancas con verduras",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,tomate,,,vegetable,"Ensalada templada de lentejas, Merluza al horno, Pasta con verduras asadas, Tosta de aguacate y huevo, Gazpacho y tortilla, Ensalada campera",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
+2026-06-27_saturday_start,zanahoria,,,vegetable,"Salmón al horno con verduras, Crema de calabaza, Alubias blancas con verduras, Ensalada templada de lentejas, Pollo al horno con verduras, Hummus con crudités",no,yes,Cantidad pendiente de ajustar; ingredientes base generados desde recipe_ingredients.
